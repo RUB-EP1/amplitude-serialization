@@ -16,6 +16,7 @@ pcolormesh
 phasespace
 pyplot
 removeprefix
+rtol
 sympy
 tqdm
 xlabel

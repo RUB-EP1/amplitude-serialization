@@ -2,8 +2,6 @@
 jupyter: python3
 ---
 
-<!-- cspell:ignore dtype imag removeprefix -->
-
 # $X\to \pi^-\pi^+\pi^-$
 
 ::: {.callout-note appearance="simple"}
@@ -24,19 +22,13 @@ import pandas as pd
 from ampform_dpd.io.serialization import (
     compile_workspace,
     load_workspace,
-)
-from checksums import (
-    complete_dalitz_data,
-    evaluate_checksum,
-    install_four_vector_kinematics,
-    label_diff,
+    validate_checksums,
 )
 from matplotlib_inline.backend_inline import set_matplotlib_formats
 
 this_dir = Path(".").absolute()
 logging.getLogger("ampform.sympy").setLevel(logging.ERROR)
 set_matplotlib_formats("svg")
-install_four_vector_kinematics()
 ```
 
 ```{python}
@@ -62,33 +54,29 @@ pd.DataFrame({
 
 ## Validation
 
-Amplitude checksums are evaluated on final-state four-vectors from the `phase_space` domain. Lineshape checksums still use a scalar invariant.
+Amplitude checksums are evaluated on final-state four-vectors from the `phase_space` domain.
 
-The status marks 🟢, 🟡, and 🔴 indicate absolute differences of $<10^{-10}$, $<10^{-2}$, and $\ge10^{-2}$, respectively.
+The status 🟢 marks a relative difference below $10^{-10}$.
 
 ```{python}
 # | code-fold: true
 # | code-summary: Compute every serialized checkpoint
 # | column: page-inset
-from ampform_dpd.io.serialization.validation import _to_number
-
-install_four_vector_kinematics()
-compiled_workspace = compile_workspace(workspace, backend="jax")
-points = {point["name"]: point for point in workspace.reference_points}
-rows = []
-for checksum in workspace.checksums:
-    computed = evaluate_checksum(compiled_workspace, checksum, points)
-    reference = _to_number(checksum["value"])
-    difference = abs(complex(computed) - complex(reference))
-    rows.append({
-        "Distribution": checksum["distribution"],
-        "Point": checksum["point"],
-        "Reference": reference,
-        "Computed": computed,
-        "Difference": difference,
-        "Status": label_diff(difference),
-    })
-pd.DataFrame(rows)
+compiled_workspace = compile_workspace(workspace, backend="jax", coordinates=["sigma1", "sigma3"])
+results = validate_checksums(compiled_workspace, rtol=1e-10)
+validation_table = pd.DataFrame([
+    {
+        "Distribution": result.target,
+        "Point": result.point_name,
+        "Reference": result.reference,
+        "Computed": result.value,
+        "Difference": result.difference,
+        "Status": "🟢" if result.passed else "🔴",
+    }
+    for result in results
+])
+assert all(result.passed for result in results)
+validation_table
 ```
 
 ## Visualization
@@ -125,11 +113,7 @@ for name, model in models.items():
     )
     function = compiled_workspace.functions[name]
     values = jnp.real(
-        function(
-            complete_dalitz_data(
-                {f"sigma{x_subsystem}": x, f"sigma{y_subsystem}": y}, model.masses
-            )
-        )
+        function({f"sigma{x_subsystem}": x, f"sigma{y_subsystem}": y})
     )
     intensity_grids[name] = (x, y, values / jnp.nansum(values))
 

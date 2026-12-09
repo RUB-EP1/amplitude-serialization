@@ -11,7 +11,7 @@ authors = [
     { name = "Remco de Boer" },
 ]
 dependencies = [
-    "ampform-dpd>=0.4.3",
+    "ampform-dpd @ git+https://github.com/ComPWA/ampform-dpd@phase-space-domain-four-vectors",
     "jupyter-cache",
     "matplotlib",
     "pandas",

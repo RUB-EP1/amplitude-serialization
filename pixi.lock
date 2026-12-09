@@ -60,6 +60,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://prefix.dev/julia-forge/linux-64/julia-1.12.7-hb0f4dca_0.conda
+      - pypi: git+https://github.com/ComPWA/ampform-dpd?rev=phase-space-domain-four-vectors#5563d182e264873878c82f68905badfec07aa79c
       - pypi: https://files.pythonhosted.org/packages/04/09/1d4ee1e56fb56259664c3b6bf5639ca6efa04fe5c748f4c40b6faadd0bc8/tensorwaves-0.5.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl
@@ -82,7 +83,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/32/18/7fbcf42c3d9bb1c3bd3eb6b3547feffaca1b9f4cbaf6dd20369c08aec495/ampform_dpd-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/33/ef/6d27fc118f58cb24886da413545a7efb0853d405fddbfd8b2d9ac09fbed4/jupyterlab_widgets-3.0.17-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/34/95/40e17e20046b7bc820d29d09ae84ec157ec8dd6e6f6cd722626292c31b2e/widgetsnbextension-4.0.16-py3-none-any.whl
@@ -274,6 +274,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-hbb4bfdb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
+      - pypi: git+https://github.com/ComPWA/ampform-dpd?rev=phase-space-domain-four-vectors#5563d182e264873878c82f68905badfec07aa79c
       - pypi: https://files.pythonhosted.org/packages/04/09/1d4ee1e56fb56259664c3b6bf5639ca6efa04fe5c748f4c40b6faadd0bc8/tensorwaves-0.5.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl
@@ -299,7 +300,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/32/18/7fbcf42c3d9bb1c3bd3eb6b3547feffaca1b9f4cbaf6dd20369c08aec495/ampform_dpd-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/33/ef/6d27fc118f58cb24886da413545a7efb0853d405fddbfd8b2d9ac09fbed4/jupyterlab_widgets-3.0.17-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/34/95/40e17e20046b7bc820d29d09ae84ec157ec8dd6e6f6cd722626292c31b2e/widgetsnbextension-4.0.16-py3-none-any.whl
@@ -441,6 +441,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda: https://prefix.dev/julia-forge/osx-arm64/julia-1.12.7-h60d57d3_0.conda
+      - pypi: git+https://github.com/ComPWA/ampform-dpd?rev=phase-space-domain-four-vectors#5563d182e264873878c82f68905badfec07aa79c
       - pypi: https://files.pythonhosted.org/packages/04/09/1d4ee1e56fb56259664c3b6bf5639ca6efa04fe5c748f4c40b6faadd0bc8/tensorwaves-0.5.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/e9/dfdca30ca36c472de3e260406dee29fc108499ec590c63b3fe279887ee9d/wcwidth-0.9.4-cp310-abi3-macosx_11_0_arm64.whl
@@ -465,7 +466,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/32/18/7fbcf42c3d9bb1c3bd3eb6b3547feffaca1b9f4cbaf6dd20369c08aec495/ampform_dpd-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/33/ef/6d27fc118f58cb24886da413545a7efb0853d405fddbfd8b2d9ac09fbed4/jupyterlab_widgets-3.0.17-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/34/95/40e17e20046b7bc820d29d09ae84ec157ec8dd6e6f6cd722626292c31b2e/widgetsnbextension-4.0.16-py3-none-any.whl
@@ -2692,6 +2692,22 @@ packages:
   run_exports: {}
   size: 198087653
   timestamp: 1786911656725
+- pypi: git+https://github.com/ComPWA/ampform-dpd?rev=phase-space-domain-four-vectors#5563d182e264873878c82f68905badfec07aa79c
+  name: ampform-dpd
+  version: 0.4.4.dev5+g5563d182e
+  requires_dist:
+  - ampform>=0.15.10
+  - attrs>=20.1.0
+  - cloudpickle
+  - frozendict
+  - numpy
+  - qrules>=0.10.0
+  - sympy>=1.10
+  - tensorwaves[jax]
+  - typing-extensions ; python_full_version < '3.13'
+  - tensorwaves[numba] ; extra == 'numba'
+  - tensorwaves[tf] ; extra == 'tf'
+  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/04/09/1d4ee1e56fb56259664c3b6bf5639ca6efa04fe5c748f4c40b6faadd0bc8/tensorwaves-0.5.0-py3-none-any.whl
   name: tensorwaves
   version: 0.5.0
@@ -3133,23 +3149,6 @@ packages:
   name: click
   version: 8.5.1
   sha256: 8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37
-  requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/32/18/7fbcf42c3d9bb1c3bd3eb6b3547feffaca1b9f4cbaf6dd20369c08aec495/ampform_dpd-0.4.3-py3-none-any.whl
-  name: ampform-dpd
-  version: 0.4.3
-  sha256: 71412823e7b327f3d292307b4c14c8caa685044b6d16b7fe535a68fb7493b6aa
-  requires_dist:
-  - ampform>=0.15.10
-  - attrs>=20.1.0
-  - cloudpickle
-  - frozendict
-  - numpy
-  - qrules>=0.10.0
-  - sympy>=1.10
-  - tensorwaves[jax]
-  - typing-extensions ; python_full_version < '3.13'
-  - tensorwaves[numba] ; extra == 'numba'
-  - tensorwaves[tf] ; extra == 'tf'
   requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
   name: certifi

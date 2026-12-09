@@ -101,28 +101,29 @@ model = workspace.distributions[intensity_name]
 
 ## Validation
 
-`validate_checksums` compiles each serialized target independently and records numeric
-differences or diagnostics without aborting the remaining checks.
+Amplitude checksums are evaluated on final-state four-vectors from the `phase_space` domain.
 
-The status marks 🟢, 🟡, and 🔴 indicate absolute differences of $<10^{-10}$, $<10^{-2}$, and $\ge10^{-2}$, respectively. Failed evaluations are marked 🔴; the diagnostic column provides details.
+The status 🟢 marks a relative difference below $10^{-10}$.
 
 ```{python}
 # | code-fold: true
 # | code-summary: Compute every serialized checkpoint
 # | column: page-inset
-checksum_results = validate_checksums(workspace, backend="jax")
-pd.DataFrame({
-    "Distribution": [result.target for result in checksum_results],
-    "Point": [result.point_name for result in checksum_results],
-    "Reference": [result.reference for result in checksum_results],
-    "Computed": [result.value for result in checksum_results],
-    "Difference": [result.difference for result in checksum_results],
-    "Status": [
-        "🟢" if result.difference < 1e-10 else "🟡" if result.difference < 1e-2 else "🔴"
-        for result in checksum_results
-    ],
-    "Diagnostic": [result.diagnostic for result in checksum_results],
-})
+compiled_workspace = compile_workspace(workspace, backend="jax", coordinates=["sigma2", "sigma3"])
+results = validate_checksums(compiled_workspace, rtol=1e-10)
+validation_table = pd.DataFrame([
+    {
+        "Distribution": result.target,
+        "Point": result.point_name,
+        "Reference": result.reference,
+        "Computed": result.value,
+        "Difference": result.difference,
+        "Status": "🟢" if result.passed else "🔴",
+    }
+    for result in results
+])
+assert all(result.passed for result in results)
+validation_table
 ```
 
 ## Visualization
@@ -142,15 +143,7 @@ x, y = jnp.meshgrid(
     jnp.linspace(x_min, x_max, resolution),
     jnp.linspace(y_min, y_max, resolution),
 )
-dalitz_data = {
-    f"sigma{x_subsystem}": x,
-    f"sigma{y_subsystem}": y,
-}
-compiled_workspace = compile_workspace(
-    workspace,
-    backend="jax",
-    targets=[intensity_name],
-)
+dalitz_data = {f"sigma{x_subsystem}": x, f"sigma{y_subsystem}": y}
 intensity_function = compiled_workspace.functions[intensity_name]
 intensities = jnp.real(intensity_function(dalitz_data))
 normalized_intensities = intensities / jnp.nansum(intensities)
@@ -253,6 +246,7 @@ for resonance_name in resonance_names:
         workspace,
         backend="jax",
         targets=[intensity_name],
+        coordinates=["sigma2", "sigma3"],
         parameter_overrides=coupling_overrides,
     )
     component = jnp.real(component_workspace.functions[intensity_name](dalitz_data))

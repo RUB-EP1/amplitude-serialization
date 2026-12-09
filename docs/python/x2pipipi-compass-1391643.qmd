@@ -9,8 +9,6 @@ other-links:
     href: ../explorer/index.html?model=x2pipipi-compass-1391643
 ---
 
-<!-- cspell:ignore dtype imag removeprefix -->
-
 # $X\to \pi^-\pi^+\pi^-$
 
 This page demonstrates deserialization and evaluation of a partial-wave analysis of a diffractively produced $3\pi$ system. The analysis is performed independently in bins of $3\pi$ mass and transferred momentum. The full analysis contains about 170 decay chains (about 88 waves, symmetrized for the two $\pi^+\pi^-$ pairs) per bin. See [INSPIRE-HEP 1391643](https://inspirehep.net/literature/1391643) for details.
@@ -59,30 +57,29 @@ pd.DataFrame({
 
 ## Validation
 
-`validate_checksums` converts real and complex references, transforms serialized
-coordinates, and returns one structured result per checkpoint. Failed comparisons or
-evaluations retain their diagnostics without interrupting the remaining checks.
+Amplitude checksums are evaluated on final-state four-vectors from the `phase_space` domain.
 
-The status marks 🟢, 🟡, and 🔴 indicate absolute differences of $<10^{-10}$, $<10^{-2}$, and $\ge10^{-2}$, respectively. Failed evaluations are marked 🔴; the diagnostic column provides details.
+The status 🟢 marks a relative difference below $10^{-10}$.
 
 ```{python}
 # | code-fold: true
 # | code-summary: Compute every serialized checkpoint
 # | column: page-inset
-compiled_workspace = compile_workspace(workspace, backend="jax")
-checksum_results = validate_checksums(compiled_workspace)
-pd.DataFrame({
-    "Distribution": [result.target for result in checksum_results],
-    "Point": [result.point_name for result in checksum_results],
-    "Reference": [result.reference for result in checksum_results],
-    "Computed": [result.value for result in checksum_results],
-    "Difference": [result.difference for result in checksum_results],
-    "Status": [
-        "🟢" if result.difference < 1e-10 else "🟡" if result.difference < 1e-2 else "🔴"
-        for result in checksum_results
-    ],
-    "Diagnostic": [result.diagnostic for result in checksum_results],
-})
+compiled_workspace = compile_workspace(workspace, backend="jax", coordinates=["sigma1", "sigma3"])
+results = validate_checksums(compiled_workspace, rtol=1e-10)
+validation_table = pd.DataFrame([
+    {
+        "Distribution": result.target,
+        "Point": result.point_name,
+        "Reference": result.reference,
+        "Computed": result.value,
+        "Difference": result.difference,
+        "Status": "🟢" if result.passed else "🔴",
+    }
+    for result in results
+])
+assert all(result.passed for result in results)
+validation_table
 ```
 
 ## Visualization

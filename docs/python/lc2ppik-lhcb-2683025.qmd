@@ -266,34 +266,25 @@ Math(aslatex(definitions))
 
 ### Validation
 
-`compile_workspace` turns the symbolic workspace into numerical TensorWaves
-functions. Its default targets are the distributions and named functions referenced
-by the serialized checksums. `validate_checksums` transforms each reference point to
-the required coordinates and returns a structured result without aborting the other
-checks when an individual evaluation fails.
-
-The status marks 🟢, 🟡, and 🔴 indicate absolute differences of $<10^{-10}$, $<10^{-2}$, and $\ge10^{-2}$, respectively. Failed evaluations are marked 🔴; the diagnostic column provides details. The diagnostic column is hidden when all statuses are 🟢.
+Amplitude checksums are evaluated on final-state four-vectors from the `phase_space` domain. The status 🟢 marks a relative difference below $10^{-10}$.
 
 ```{python}
 # | code-fold: true
 # | code-summary: Compile and validate all checksum targets
 compiled_workspace = compile_workspace(workspace, backend="jax")
-checksum_results = validate_checksums(compiled_workspace)
-validation_table = pd.DataFrame({
-    "Distribution": [result.target for result in checksum_results],
-    "Point": [result.point_name for result in checksum_results],
-    "Computed": [result.value for result in checksum_results],
-    "Expected": [result.reference for result in checksum_results],
-    "Difference": [result.difference for result in checksum_results],
-    "Status": [
-        "🟢" if result.difference < 1e-10 else "🟡" if result.difference < 1e-2 else "🔴"
-        for result in checksum_results
-    ],
-    "Diagnostic": [result.diagnostic for result in checksum_results],
-})
-if validation_table["Status"].eq("🟢").all():
-    validation_table = validation_table.drop(columns="Diagnostic")
-assert all(result.passed for result in checksum_results)
+results = validate_checksums(compiled_workspace, rtol=1e-10)
+validation_table = pd.DataFrame([
+    {
+        "Distribution": result.target,
+        "Point": result.point_name,
+        "Reference": result.reference,
+        "Computed": result.value,
+        "Difference": result.difference,
+        "Status": "🟢" if result.passed else "🔴",
+    }
+    for result in results
+])
+assert all(result.passed for result in results)
 validation_table
 ```
 

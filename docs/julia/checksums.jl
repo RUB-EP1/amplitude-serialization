@@ -1,3 +1,5 @@
+# cspell:ignore deepcopy
+
 """Checksum evaluation for serialized models.
 
 Amplitude points are final-state four-vectors in a `phase_space` domain.
@@ -16,7 +18,7 @@ end
 
 function mandelstam_from_four_vectors(four_vectors)
     ps = sort(four_vectors; by=v -> v["index"])
-    p1, p2, p3 = four_momentum.(ps)
+    p1, p2, p3 = map(state -> four_momentum(state["p"]), ps)
     σ1 = mass_squared(p2, p3)
     σ2 = mass_squared(p3, p1)
     σ3 = mass_squared(p1, p2)
@@ -28,8 +30,8 @@ function decay_model(target)
 end
 
 function evaluate_checksum_target(target, parameter_point)
-    if haskey(parameter_point, "four_vectors")
-        σs = mandelstam_from_four_vectors(parameter_point["four_vectors"])
+    if haskey(parameter_point, "final_state")
+        σs = mandelstam_from_four_vectors(parameter_point["final_state"])
         return unpolarized_intensity(decay_model(target), σs)
     end
     parameters = array2dict(
@@ -38,4 +40,16 @@ function evaluate_checksum_target(target, parameter_point)
         apply=v -> v["value"],
     )
     return target(parameters)
+end
+
+"""Supply domain masses to the ThreeBodyDecaysIO kinematics reader."""
+function read_decay(description, domains; workspace)
+    domain = only(filter(d -> d["type"] == "phase_space", domains))
+    kinematics = deepcopy(description["kinematics"])
+    masses = Dict(state["index"] => state["mass"] for state in domain["final_state"])
+    kinematics["initial_state"]["mass"] = domain["initial_state"]["mass"]
+    for state in kinematics["final_state"]
+        state["mass"] = masses[state["index"]]
+    end
+    return dict2instance(ThreeBodyDecay, merge(Dict(description), Dict("kinematics" => kinematics)); workspace)
 end

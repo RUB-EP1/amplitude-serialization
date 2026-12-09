@@ -32,7 +32,7 @@ jobs:
             julia
           path: |
             ~/.julia/
-      - uses: prefix-dev/setup-pixi@9dabb60412d3d2d967a8d682f7ce01317af40514 # v0.11.0
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           cache: true
       - name: Jupyter cache
@@ -52,6 +52,7 @@ jobs:
             home-cache
           path: |
             ~/.cache
+      - run: pixi run test-explorer
       - run: pixi run doc
       - if: always()
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

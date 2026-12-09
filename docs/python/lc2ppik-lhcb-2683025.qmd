@@ -1,12 +1,15 @@
 ---
 jupyter: python3
+other-links:
+  - text: Model definition
+    icon: filetype-json
+    href: https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/lc2ppik-lhcb-2683025.json
+  - text: Explore this model
+    icon: diagram-3
+    href: ../explorer/index.html?model=lc2ppik-lhcb-2683025
 ---
 
 # $\Lambda_c^+ \to p K^- \pi^+$
-
-::: {.callout-note appearance="simple"}
-Model definition: [`lc2ppik-lhcb-2683025.json`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/lc2ppik-lhcb-2683025.json).
-:::
 
 This notebook illustrates the use of the [`ampform_dpd.io.serialization`](https://ampform-dpd.readthedocs.io/latest/api/ampform_dpd.io.serialization.html) module for the decay $\Lambda_c^+ \to p K^- \pi^+$. The corresponding model was optimized to a data sample of roughly half a million $\Lambda_c^{\pm}$ decay candidates by the LHCb collaboration, [INSPIRE-HEP 2683025](https://inspirehep.net/literature/2683025).
 
@@ -156,7 +159,7 @@ Math(aslatex(k892_bw))
 
 #### Multi-channel Breit-Wigner
 
-The `gsq` value that is serialized for each channel is the **coupling squared**, not an energy width. The channel term $\Gamma^\text{ch}$ below follows the same convention as [`HadronicLineshapes.jl`](https://mmikhasenko.github.io/HadronicLineshapes.jl/dev/10-breitwigner/#Multichannel-Breit-Wigner-Function). See [ComPWA/ampform-dpd#199](https://github.com/ComPWA/ampform-dpd/pull/199).
+The `gsq` value that is serialized for each channel is the **coupling squared**, not an energy width. The channel term $\Gamma^\text{ch}$ below follows the same convention as [`HadronicLineshapes.jl`](https://mmikhasenko.github.io/HadronicLineshapes.jl/10-breitwigner/#Multichannel-Breit-Wigner-Function). See [ComPWA/ampform-dpd#199](https://github.com/ComPWA/ampform-dpd/pull/199).
 
 ```{python}
 # | code-fold: true

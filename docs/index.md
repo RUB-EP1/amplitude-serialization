@@ -10,7 +10,7 @@ It enables keeping consistent numerical values for masses, and lineshape paramet
 
 ## Example
 
-A realistic decay description for Lc2pKpi amplitude is produced with [`ThreeBodyDecayIO.jl`](https://github.com/mmikhasenko/ThreeBodyDecaysIO.jl) using the default model of the Lc2ppiK decays,
+A realistic decay description for Lc2pKpi amplitude is produced with [`ThreeBodyDecayIO.jl`](https://github.com/RUB-EP1/ThreeBodyDecaysIO.jl) using the default model of the Lc2ppiK decays,
 [`Lc2ppiKSemileptonicModelLHCb.jl`](https://github.com/mmikhasenko/Lc2ppiKSemileptonicModelLHCb.jl).
 
 For a description of a three body decay amplitude, one must provide several mandatory section at the root of the object,
@@ -26,28 +26,31 @@ The `kinematics` section details the particle states involved in decay processes
 For example, the kinematics of the decay Lc2pKpi would look like,
 
 ```json
-"kinematics": {
-    "initial_state" : {
-        "index" : 0,
-        "name" : "Lc",
-        "spin" : "1/2"
+{
+  "kinematics": {
+    "initial_state": {
+      "index": 0,
+      "name": "Lc",
+      "spin": "1/2"
     },
-    "final_state" : [
-    {
-        "index" : 1,
-        "name" : "p",
-        "spin" : "1/2"
-    },
-    {
-        "index" : 2,
-        "name" : "pi",
-        "spin" : "0"
-    },
-    {
-        "index" : 3,
-        "name" : "K",
-        "spin" : "0"
-    }]
+    "final_state": [
+      {
+        "index": 1,
+        "name": "p",
+        "spin": "1/2"
+      },
+      {
+        "index": 2,
+        "name": "pi",
+        "spin": "0"
+      },
+      {
+        "index": 3,
+        "name": "K",
+        "spin": "0"
+      }
+    ]
+  }
 }
 ```
 
@@ -73,7 +76,9 @@ In this notation, each pair of brackets indicate the node and it's children.
 The name of the node is simply given by its decay in the same bracket notations.
 
 ```json
-  "topology": [[1, 2], 3],
+{
+  "topology": [[1, 2], 3]
+}
 ```
 
 Here the 3-body decay process described by the notation `[[1,2],3]`,
@@ -111,6 +116,7 @@ The `appendix` gives definition to the text keys used elsewhere in the descripti
 The use of strings for complex numbers follows physics conventions for ease of reading.
 
 ```json
+{
   "appendix": {
     "BlattWeisskopf(resonance)": {
       "type": "BlattWeisskopf",
@@ -128,8 +134,9 @@ The use of strings for complex numbers follows physics conventions for ease of r
       "mass": 1.69,
       "ma": 0.493677,
       "width": 0.07
-    },
+    }
   }
+}
 ```
 
 The string values that are not expanded in the `"appendix"` should be identifiers declared in the serialization document.

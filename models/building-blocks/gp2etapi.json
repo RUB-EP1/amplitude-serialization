@@ -1,0 +1,916 @@
+{
+  "metadata": {
+    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: gamma p -> (eta pi0) p. Linearly polarized photon beam, waves S0+, D1+, D2+ and P1- in the reflectivity basis. Phi is the angle between the polarization and the production plane. Frame: helicity."
+  },
+  "distributions": [
+    {
+      "name": "pdf",
+      "type": "density_function_dist",
+      "function": "intensity",
+      "normalization": {
+        "type": "explicit_sample",
+        "data": "normalization_sample"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "p_eta",
+      "type": "four_vector",
+      "components": ["p_eta_E", "p_eta_px", "p_eta_py", "p_eta_pz"]
+    },
+    {
+      "name": "p_pi",
+      "type": "four_vector",
+      "components": ["p_pi_E", "p_pi_px", "p_pi_py", "p_pi_pz"]
+    },
+    {
+      "name": "pA",
+      "type": "four_vector",
+      "components": ["pA_E", "pA_px", "pA_py", "pA_pz"]
+    },
+    {
+      "name": "pB",
+      "type": "four_vector",
+      "components": ["pB_E", "pB_px", "pB_py", "pB_pz"]
+    },
+    {
+      "name": "p_total",
+      "type": "sum",
+      "summands": ["pA", "pB"]
+    },
+    {
+      "name": "cosPhi",
+      "type": "generic",
+      "expression": "cos(Phi)"
+    },
+    {
+      "name": "sinPhi",
+      "type": "generic",
+      "expression": "sin(Phi)"
+    },
+    {
+      "name": "i_sin",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0,
+          "im": 1
+        },
+        "sinPhi"
+      ]
+    },
+    {
+      "name": "minus_i_sin",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0,
+          "im": -1
+        },
+        "sinPhi"
+      ]
+    },
+    {
+      "name": "e_plus",
+      "type": "sum",
+      "summands": ["cosPhi", "i_sin"]
+    },
+    {
+      "name": "e_minus",
+      "type": "sum",
+      "summands": ["cosPhi", "minus_i_sin"]
+    },
+    {
+      "name": "par_p",
+      "type": "product",
+      "factors": [-0.5809475019311126, "e_minus"]
+    },
+    {
+      "name": "par_m",
+      "type": "product",
+      "factors": [0.5809475019311126, "e_plus"]
+    },
+    {
+      "name": "perp_p",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0,
+          "im": 0.4031128874149275
+        },
+        "e_minus"
+      ]
+    },
+    {
+      "name": "perp_m",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0,
+          "im": 0.4031128874149275
+        },
+        "e_plus"
+      ]
+    },
+    {
+      "name": "photon",
+      "type": "categorical",
+      "categorical_variable": ["r", "lambda_g"],
+      "components": [
+        {
+          "key": ["par", "+1"],
+          "function": "par_p"
+        },
+        {
+          "key": ["par", "-1"],
+          "function": "par_m"
+        },
+        {
+          "key": ["perp", "+1"],
+          "function": "perp_p"
+        },
+        {
+          "key": ["perp", "-1"],
+          "function": "perp_m"
+        }
+      ]
+    },
+    {
+      "name": "T_0",
+      "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi"],
+      "frame": {
+        "type": "helicity",
+        "parent": "p_total",
+        "plane": "pA"
+      },
+      "spin": "0",
+      "final_spins": ["0", "0"],
+      "projection": "M_0",
+      "final_helicities": [null, null],
+      "topology": [1, 2],
+      "intermediate": [],
+      "vertices": [
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "0",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "V_0",
+      "type": "categorical",
+      "categorical_variable": ["lambda_N", "lambda_g", "M_0"],
+      "components": [
+        {
+          "key": ["-1/2", "+1", "0"],
+          "function": {
+            "re": 1.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "0"],
+          "function": {
+            "re": -1.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "0"],
+          "function": {
+            "re": 1.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "0"],
+          "function": {
+            "re": -1.0,
+            "im": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "u_0",
+      "type": "product",
+      "factors": ["V_0", "T_0"]
+    },
+    {
+      "name": "w_0",
+      "type": "sum_over",
+      "summand": "u_0",
+      "indices": ["M_0"]
+    },
+    {
+      "name": "T_1",
+      "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi"],
+      "frame": {
+        "type": "helicity",
+        "parent": "p_total",
+        "plane": "pA"
+      },
+      "spin": "1",
+      "final_spins": ["0", "0"],
+      "projection": "M_1",
+      "final_helicities": [null, null],
+      "topology": [1, 2],
+      "intermediate": [],
+      "vertices": [
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "V_1",
+      "type": "categorical",
+      "categorical_variable": ["lambda_N", "lambda_g", "M_1"],
+      "components": [
+        {
+          "key": ["-1/2", "+1", "-1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "+1"],
+          "function": {
+            "re": -0.2,
+            "im": 0.7
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "-1"],
+          "function": {
+            "re": 0.2,
+            "im": -0.7
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "+1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "-1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "+1"],
+          "function": {
+            "re": 0.2,
+            "im": -0.7
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "-1"],
+          "function": {
+            "re": -0.2,
+            "im": 0.7
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "+1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "u_1",
+      "type": "product",
+      "factors": ["V_1", "T_1"]
+    },
+    {
+      "name": "w_1",
+      "type": "sum_over",
+      "summand": "u_1",
+      "indices": ["M_1"]
+    },
+    {
+      "name": "T_2",
+      "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi"],
+      "frame": {
+        "type": "helicity",
+        "parent": "p_total",
+        "plane": "pA"
+      },
+      "spin": "2",
+      "final_spins": ["0", "0"],
+      "projection": "M_2",
+      "final_helicities": [null, null],
+      "topology": [1, 2],
+      "intermediate": [],
+      "vertices": [
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "2",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "V_2",
+      "type": "categorical",
+      "categorical_variable": ["lambda_N", "lambda_g", "M_2"],
+      "components": [
+        {
+          "key": ["-1/2", "+1", "-2"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "-1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "+1"],
+          "function": {
+            "re": 0.5,
+            "im": 0.6
+          }
+        },
+        {
+          "key": ["-1/2", "+1", "+2"],
+          "function": {
+            "re": -0.3,
+            "im": 0.5
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "-2"],
+          "function": {
+            "re": 0.3,
+            "im": -0.5
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "-1"],
+          "function": {
+            "re": 0.5,
+            "im": 0.6
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "+1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["-1/2", "-1", "+2"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "-2"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "-1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "+1"],
+          "function": {
+            "re": 0.5,
+            "im": 0.6
+          }
+        },
+        {
+          "key": ["+1/2", "+1", "+2"],
+          "function": {
+            "re": -0.3,
+            "im": 0.5
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "-2"],
+          "function": {
+            "re": 0.3,
+            "im": -0.5
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "-1"],
+          "function": {
+            "re": 0.5,
+            "im": 0.6
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "0"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "+1"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        },
+        {
+          "key": ["+1/2", "-1", "+2"],
+          "function": {
+            "re": 0.0,
+            "im": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "u_2",
+      "type": "product",
+      "factors": ["V_2", "T_2"]
+    },
+    {
+      "name": "w_2",
+      "type": "sum_over",
+      "summand": "u_2",
+      "indices": ["M_2"]
+    },
+    {
+      "name": "w",
+      "type": "sum",
+      "summands": ["w_0", "w_1", "w_2"]
+    },
+    {
+      "name": "pw",
+      "type": "product",
+      "factors": ["photon", "w"]
+    },
+    {
+      "name": "A",
+      "type": "sum_over",
+      "summand": "pw",
+      "indices": ["lambda_g"]
+    },
+    {
+      "name": "A2",
+      "type": "abs2",
+      "argument": "A"
+    },
+    {
+      "name": "intensity",
+      "type": "sum_over",
+      "summand": "A2",
+      "indices": ["r", "lambda_N"]
+    }
+  ],
+  "domains": [
+    {
+      "name": "indices",
+      "type": "product_domain",
+      "axes": [
+        {
+          "name": "r",
+          "categories": ["par", "perp"]
+        },
+        {
+          "name": "lambda_N",
+          "categories": ["-1/2", "+1/2"]
+        },
+        {
+          "name": "lambda_g",
+          "categories": ["+1", "-1"]
+        },
+        {
+          "name": "M_0",
+          "categories": ["0"]
+        },
+        {
+          "name": "M_1",
+          "categories": ["-1", "0", "+1"]
+        },
+        {
+          "name": "M_2",
+          "categories": ["-2", "-1", "0", "+1", "+2"]
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "normalization_sample",
+      "type": "unbinned",
+      "axes": [
+        {
+          "name": "p_eta_E"
+        },
+        {
+          "name": "p_eta_px"
+        },
+        {
+          "name": "p_eta_py"
+        },
+        {
+          "name": "p_eta_pz"
+        },
+        {
+          "name": "p_pi_E"
+        },
+        {
+          "name": "p_pi_px"
+        },
+        {
+          "name": "p_pi_py"
+        },
+        {
+          "name": "p_pi_pz"
+        },
+        {
+          "name": "pA_E"
+        },
+        {
+          "name": "pA_px"
+        },
+        {
+          "name": "pA_py"
+        },
+        {
+          "name": "pA_pz"
+        },
+        {
+          "name": "pB_E"
+        },
+        {
+          "name": "pB_px"
+        },
+        {
+          "name": "pB_py"
+        },
+        {
+          "name": "pB_pz"
+        },
+        {
+          "name": "Phi"
+        }
+      ],
+      "entries": [
+        [
+          4.2074541693, -0.5863891405, 0.2344226002, 4.1235373658, 4.1607879617,
+          0.558372258, -0.6464699685, 4.0699175008, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 6.2301309472
+        ],
+        [
+          7.3735516947, 0.4285840184, -0.1786821796, 7.3384841086, 0.9616570592,
+          -0.2632198171, -0.2926900686, 0.8669527964, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 5.5147430153
+        ],
+        [
+          3.0283010747, -0.3845070228, 0.4775019381, 2.9145239143, 5.2261785713,
+          0.4867340233, 0.124171796, 5.2002296887, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 5.1578474052
+        ],
+        [
+          6.3671064091, -0.4726026922, 0.4127249937, 6.3123723591, 1.8741817879,
+          0.403183235, 0.2244238186, 1.8114661473, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 4.1536196417
+        ],
+        [
+          5.5433009586, 0.0572343174, 0.6329515631, 5.4794140261, 2.8936098244,
+          -0.0318382936, -0.3169357976, 2.8728541277, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 3.1401777513
+        ],
+        [
+          6.4294557969, -0.1972101161, 0.0781470304, 6.4025462947, 1.9402293051,
+          0.1283111708, 0.385194674, 1.8924656041, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 3.3091728538
+        ],
+        [
+          2.9873058022, 0.1435707111, -0.3566108788, 2.9113412868, 5.3963120029,
+          -0.5294922397, 0.5091514472, 5.3443765777, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 0.2509756569
+        ],
+        [
+          7.0761243765, -0.6097073563, -0.4118454351, 7.01640025, 1.2069102983,
+          0.2769824964, -0.0794612719, 1.1642053389, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 3.5191055248
+        ],
+        [
+          3.0175446398, 0.2281969729, -0.4097633323, 2.9300668603, 5.2846191717,
+          -0.6134534737, 0.0126959628, 5.2471409775, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 4.3735675295
+        ],
+        [
+          3.9112100848, 0.1639324291, -0.1185749605, 3.867341007, 4.5336096276,
+          -0.2557492892, -0.1741203844, 4.5210248449, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 6.2397103931
+        ],
+        [
+          6.3849296904, 0.2093949159, -0.897471777, 6.2942609836, 1.9078577407,
+          0.1704210032, 0.5233693874, 1.8217401914, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 5.7214329552
+        ],
+        [
+          5.6143912203, -0.2963945669, -0.0101497686, 5.5797071624,
+          2.7445374551, -0.2029359957, 0.0287019804, 2.7335423941, 8.5, 0.0,
+          0.0, 8.5, 0.938, 0.0, 0.0, 0.0, 5.9773483239
+        ],
+        [
+          6.7685323799, -0.3813180337, -0.2846559099, 6.7295092056,
+          1.6481175334, 0.1083541514, 0.497311702, 1.5617320042, 8.5, 0.0, 0.0,
+          8.5, 0.938, 0.0, 0.0, 0.0, 3.7664177724
+        ],
+        [
+          4.7852376433, -0.6751159792, 0.1951689936, 4.7015234532, 3.573348068,
+          0.2024507471, -0.1143436401, 3.5632191403, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 2.2023826973
+        ],
+        [
+          5.2374319493, -0.0257719958, 0.1661804602, 5.205968621, 3.0610169453,
+          -0.2566932575, -0.6539870284, 2.9762407963, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 3.096400231
+        ],
+        [
+          5.8002043861, 0.4146895919, 0.0115421297, 5.7593373093, 2.5414234381,
+          -0.1709388581, -0.4587814519, 2.490162159, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 4.0869623254
+        ],
+        [
+          5.6802852522, 0.176538139, -0.4652599482, 5.6318473001, 2.6249325794,
+          0.0101769481, -0.0887059782, 2.6199377332, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 5.2094927165
+        ],
+        [
+          2.1678797577, 0.2156989999, -0.026301342, 2.0861881086, 6.0636894252,
+          0.447137287, -0.0011522335, 6.0456737726, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 0.59071575
+        ],
+        [
+          4.8335621918, 0.2244432481, 0.2139247148, 4.7923773753, 3.5047500383,
+          -0.1546338451, 0.3104833162, 3.4849298867, 8.5, 0.0, 0.0, 8.5, 0.938,
+          0.0, 0.0, 0.0, 3.7882808702
+        ],
+        [
+          6.5959656908, -0.0839752907, -0.0689464992, 6.5722639878,
+          1.8354637827, -0.2404016583, 0.1835609534, 1.8053295313, 8.5, 0.0,
+          0.0, 8.5, 0.938, 0.0, 0.0, 0.0, 4.1907051811
+        ]
+      ],
+      "weights": [
+        1.0, 0.7843101225, 0.7895293249, 0.6617902062, 0.5928207614,
+        0.4690150322, 0.801510685, 0.5980106191, 0.7408052363, 0.384001572,
+        0.9745457147, 0.1196072805, 0.8071541629, 0.5964131367, 0.6910606496,
+        0.5729401818, 0.1574084611, 0.5417662554, 0.3113370463, 0.3441595587
+      ]
+    }
+  ],
+  "parameter_points": [
+    {
+      "name": "validation_point1",
+      "parameters": [
+        {
+          "name": "p_eta_E",
+          "value": 4.2074541693
+        },
+        {
+          "name": "p_eta_px",
+          "value": -0.5863891405
+        },
+        {
+          "name": "p_eta_py",
+          "value": 0.2344226002
+        },
+        {
+          "name": "p_eta_pz",
+          "value": 4.1235373658
+        },
+        {
+          "name": "p_pi_E",
+          "value": 4.1607879617
+        },
+        {
+          "name": "p_pi_px",
+          "value": 0.558372258
+        },
+        {
+          "name": "p_pi_py",
+          "value": -0.6464699685
+        },
+        {
+          "name": "p_pi_pz",
+          "value": 4.0699175008
+        },
+        {
+          "name": "pA_E",
+          "value": 8.5
+        },
+        {
+          "name": "pA_px",
+          "value": 0.0
+        },
+        {
+          "name": "pA_py",
+          "value": 0.0
+        },
+        {
+          "name": "pA_pz",
+          "value": 8.5
+        },
+        {
+          "name": "pB_E",
+          "value": 0.938
+        },
+        {
+          "name": "pB_px",
+          "value": 0.0
+        },
+        {
+          "name": "pB_py",
+          "value": 0.0
+        },
+        {
+          "name": "pB_pz",
+          "value": 0.0
+        },
+        {
+          "name": "Phi",
+          "value": 6.2301309472
+        }
+      ]
+    },
+    {
+      "name": "validation_point2",
+      "parameters": [
+        {
+          "name": "p_eta_E",
+          "value": 7.3735516947
+        },
+        {
+          "name": "p_eta_px",
+          "value": 0.4285840184
+        },
+        {
+          "name": "p_eta_py",
+          "value": -0.1786821796
+        },
+        {
+          "name": "p_eta_pz",
+          "value": 7.3384841086
+        },
+        {
+          "name": "p_pi_E",
+          "value": 0.9616570592
+        },
+        {
+          "name": "p_pi_px",
+          "value": -0.2632198171
+        },
+        {
+          "name": "p_pi_py",
+          "value": -0.2926900686
+        },
+        {
+          "name": "p_pi_pz",
+          "value": 0.8669527964
+        },
+        {
+          "name": "pA_E",
+          "value": 8.5
+        },
+        {
+          "name": "pA_px",
+          "value": 0.0
+        },
+        {
+          "name": "pA_py",
+          "value": 0.0
+        },
+        {
+          "name": "pA_pz",
+          "value": 8.5
+        },
+        {
+          "name": "pB_E",
+          "value": 0.938
+        },
+        {
+          "name": "pB_px",
+          "value": 0.0
+        },
+        {
+          "name": "pB_py",
+          "value": 0.0
+        },
+        {
+          "name": "pB_pz",
+          "value": 0.0
+        },
+        {
+          "name": "Phi",
+          "value": 5.5147430153
+        }
+      ]
+    }
+  ],
+  "misc": {
+    "amplitude_model_checksums": [
+      {
+        "function": "intensity",
+        "point": "validation_point1",
+        "value": 5.8823139351573746
+      },
+      {
+        "function": "intensity",
+        "point": "validation_point2",
+        "value": 8.216926027904734
+      },
+      {
+        "distribution": "pdf",
+        "point": "validation_point1",
+        "value": 1.1051991392513594
+      },
+      {
+        "distribution": "pdf",
+        "point": "validation_point2",
+        "value": 1.543837964691941
+      }
+    ]
+  }
+}

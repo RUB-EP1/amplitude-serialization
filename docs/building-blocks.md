@@ -1,0 +1,288 @@
+# Building blocks for amplitudes
+
+:::{.callout-note}
+This page is a proposal. It describes a way to write amplitude models as [HS³](https://github.com/hep-statistics-serialization-standard/hep-statistics-serialization-standard) functions. It does not change the format in the [format description](description.md).
+:::
+
+## Idea
+
+A hadronic amplitude is a sum of products. In each product, only one factor knows about spin:
+
+$$
+A_{\lambda}(p) = \sum_i c_i \, g_i(\text{invariants}) \, T_i(p;\lambda).
+$$
+
+- $c_i$ is a complex number.
+- $g_i$ is a product of scalar functions: lineshapes, form factors, $t$-dependence. Their arguments are invariants computed from the four-vectors.
+- $T_i$ is the **amplitude block**: a function of momenta and discrete indices. It has no parameters, no masses and no lineshapes.
+
+The amplitude block is the only part that is specific to hadron physics. It is the cascade chain of the current format, with its lineshapes, form factors and weight moved into $g_i$ and $c_i$. The only addition is the [frame](#the-frame), which says how the spin axis of the decaying system is set, and therefore which extra vectors are passed. This makes the same block work for decays, for production, and for chains of decays.
+
+Everything else is done with generic operations:
+
+| Function type    | Meaning                                             | In HS³                                                                                                                                                 |
+| ---------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `spin_amplitude` | the amplitude block $T$                             | new                                                                                                                                                    |
+| `abs2`           | squared modulus of a complex function               | new                                                                                                                                                    |
+| `sum_over`       | sum over discrete indices                           | new                                                                                                                                                    |
+| `four_vector`    | four-vector from four real variables                | new                                                                                                                                                    |
+| `mass_squared`   | $E^2-\vec p^{\,2}$ of a four-vector                 | new                                                                                                                                                    |
+| `categorical`    | one value for each category                         | proposed in [HS³ PR 147](https://github.com/hep-statistics-serialization-standard/hep-statistics-serialization-standard/pull/147), for parameters only |
+| `sum`, `product` | as in HS³, also for complex values and four-vectors | yes, for real values                                                                                                                                   |
+| `generic`        | as in HS³, with `1im` for the imaginary unit        | yes, for real values                                                                                                                                   |
+
+## The amplitude block
+
+$$
+T\big(\underbrace{p_1,\dots,p_n}_{\text{momenta}};\ \underbrace{\lambda_0,\lambda_1,\dots,\lambda_n}_{\text{discrete indices}};\ \text{frame}\big)
+$$
+
+| What                        | Role                                                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| $p_1,\dots,p_n$             | Final-state four-vectors, all in one common frame, whichever it is. Any $p_k$ may be a sum of vectors.                        |
+| $\lambda_0$                 | Spin projection of the decaying system $X$ on its $z$ axis: $-J,\dots,J$                                                      |
+| $\lambda_1,\dots,\lambda_n$ | Helicities of the final-state particles                                                                                       |
+| frame                       | Type of frame and the vectors that set the axes of $X$                                                                        |
+| _fixed for each block_      | Total spin $J$, final-state spins, topology, reference topology, spins of the intermediate particles, one coupling per vertex |
+
+The momentum of $X$ is $P=\sum_k p_k$. It is never passed separately, and neither is a recoil.
+
+For a chain whose topology is the reference topology,
+
+$$
+T_{\lambda_0;\lambda_1\dots\lambda_n} = \sum_{\lambda_{\mathrm{int}}} \prod_{v:\,0\to 1+2} \sqrt{2J_v+1}\;
+D^{J_v*}_{\lambda_{v},\,\lambda_{v1}-\lambda_{v2}}(\phi_v,\theta_v,0)\;
+h^{v}_{\lambda_{v1}\lambda_{v2}}\,(-1)^{j_{v2}-\lambda_{v2}} .
+$$
+
+Here $(\theta_v,\phi_v)$ are the angles of child 1 in the rest frame of the parent of vertex $v$. The recoupling $h$ is `ls`, `parity` or `helicity`, as in the [format description](description.md). Any other topology is rotated to the reference topology by Wigner rotations, also as described there.
+
+The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does not. Chained blocks then multiply without extra factors.
+
+```json
+{
+  "name": "T_Lc",
+  "type": "spin_amplitude",
+  "momenta": ["p1", "p2", "p3"],
+  "frame": {
+    "type": "helicity",
+    "parent": "p_LcK",
+    "plane": "p_Xib",
+    "plane_px": "+"
+  },
+  "spin": "1/2",
+  "final_spins": ["1/2", "0", "0"],
+  "projection": "lambda_Lc",
+  "final_helicities": ["lambda_p", null, null],
+  "topology": [[1, 2], 3],
+  "intermediate": [{ "node": [1, 2], "spin": "3/2" }],
+  "vertices": [
+    { "node": [[1, 2], 3], "type": "ls", "l": "1", "s": "3/2" },
+    { "node": [1, 2], "type": "ls", "l": "2", "s": "1/2" }
+  ]
+}
+```
+
+- The numbers in a topology are positions in `momenta`.
+- `reference_topology` is optional and equal to `topology` by default.
+- `projection` and `final_helicities` name categorical axes of the document, with categories such as `"-1/2"` and `"+1/2"`. An index can also be fixed, as in `{ "value": "+1" }`. It is `null` for spin 0.
+
+## The frame
+
+Boost everything to the rest frame of $X$. There, two directions are needed:
+
+- $\hat z$, the quantization axis;
+- $\vec w$, the direction of a particle that lies in the $xz$ plane with **negative** $p_x$.
+
+The vector $\vec w$ is not the $x$ axis. It only fixes the plane, and the axes follow from cross products:
+
+$$
+\hat y=\frac{\vec w\times\hat z}{|\vec w\times\hat z|},\qquad \hat x=\hat y\times\hat z .
+$$
+
+If the particle in the plane has positive $p_x$ instead, $\hat y$ changes sign. Only directions matter, so the vectors can be given in any common frame.
+
+| `type`              | Vectors           | $\hat z$               | In the $xz$ plane                    | Use                      |
+| ------------------- | ----------------- | ---------------------- | ------------------------------------ | ------------------------ |
+| `none`              | –                 | any                    | any                                  | unpolarized decay        |
+| `beam`              | `beam`            | along the beam         | any                                  | $A+B\to X$               |
+| `gottfried_jackson` | `beam`, `target`  | along the beam         | target, $p_x<0$                      | $A+B\to X+\text{recoil}$ |
+| `helicity`          | `parent`, `plane` | opposite to the parent | `plane`, sign of $p_x$ in `plane_px` | $X$ comes from a parent  |
+
+What the free choice ("any") allows:
+
+- **`none`**: only the sum over $\lambda_0$ of $|\dots|^2$ with equal weights is meaningful. Different $J$ do not interfere.
+- **`beam`**: changing the plane multiplies $T$ by $e^{i\lambda_0\varphi}$. Different $J$ interfere, different $\lambda_0$ must not.
+- **The other two**: everything is fixed, and all $\lambda_0$ may interfere.
+
+The type `helicity` covers production and chains of decays. The default of `plane_px` is `"-"`.
+
+| $X$ comes from            | `parent`                  | `plane`                                  | `plane_px` |
+| ------------------------- | ------------------------- | ---------------------------------------- | ---------- |
+| $A+B\to X+\text{recoil}$  | $p_A+p_B$                 | beam $p_A$                               | `"-"`      |
+| another block, as child 1 | the system $X$ comes from | vector along the $z$ axis of that system | `"-"`      |
+| another block, as child 2 | the same                  | the same                                 | `"+"`      |
+
+If the $z$ axis of the parent is itself opposite to a momentum $G$ (its own parent), pass $G$ and flip the sign of `plane_px`. The parent is read from the reference topology of the previous block.
+
+## Operations
+
+### Four-vectors and invariants
+
+HS³ variables are real numbers, so a four-vector is built from four of them. Components may be data columns or fixed numbers. Sums of four-vectors and their products with a number are four-vectors.
+
+```json
+[
+  {
+    "name": "pA",
+    "type": "four_vector",
+    "components": ["pA_E", "pA_px", "pA_py", "pA_pz"]
+  },
+  { "name": "p_pK", "type": "sum", "summands": ["p_p", "p_K"] },
+  { "name": "s_pK", "type": "mass_squared", "vector": "p_pK" }
+]
+```
+
+The masses of the particles are not part of the functions: they come with the four-vectors.
+
+### Complex values
+
+Functions may have complex values. A complex number is written as `{ "re": 0.4, "im": -0.7 }`. A string would be ambiguous here, because in `summands` and `factors` it is the name of another object.
+
+### `abs2` and `sum_over`
+
+`abs2` is the squared modulus of its `argument`. `sum_over` adds its `summand` over all categories of the axes listed in `indices`. With both, coherent and incoherent sums are explicit:
+
+```json
+[
+  { "name": "A", "type": "sum", "summands": ["term_L1520", "term_Kstar"] },
+  { "name": "A2", "type": "abs2", "argument": "A" },
+  {
+    "name": "intensity",
+    "type": "sum_over",
+    "summand": "A2",
+    "indices": ["lambda_Lc", "lambda_p"]
+  }
+]
+```
+
+**Rule for sums:** add amplitudes only if they have the same free indices with the same meaning, that is, the same frame and the same reference topology.
+
+**Chaining** is a sum over a shared helicity. If $X\to C+\dots$ and then $C\to 1+2+3$,
+
+$$
+A_{\lambda_0;\lambda_1} = \sum_{\lambda_C} T^{X}(\dots;\lambda_0,\lambda_C)\; g(m_C^2)\; T^{C}(p_1,p_2,p_3;\lambda_C,\lambda_1;\text{helicity}).
+$$
+
+### From intensity to PDF: `explicit_sample` {#explicit-sample}
+
+The intensity $I(x)$ is not normalized. The distribution `density_function_dist` of HS³ turns it into a PDF, by default with an integral over all variates. For four-vectors this integral is not practical, and the natural measure is phase space, possibly with acceptance. The field `normalization` therefore names a weighted data set of the same document:
+
+```json
+{
+  "name": "pdf",
+  "type": "density_function_dist",
+  "function": "intensity",
+  "normalization": { "type": "explicit_sample", "data": "normalization_sample" }
+}
+```
+
+With the points $x_k$ and weights $w_k$ of the sample,
+
+$$
+\mathrm{pdf}(x)=\frac{I(x)}{\mathcal N},\qquad \mathcal N=\frac{\sum_k w_k\,I(x_k)}{\sum_k w_k}.
+$$
+
+- The sample is an `unbinned` data set of HS³. Without `weights`, all weights are 1.
+- The sample defines the reference measure: the PDF is a density with respect to the distribution of the sample. For a phase-space sample this is phase space. For simulated events after reconstruction it includes the acceptance.
+- Every implementation obtains the same number, because the points are part of the model.
+- The size of the sample sets the precision of $\mathcal N$. The samples in the examples have 20 events. They show the structure and fix the checksums, but they are far too small for a fit.
+
+## Examples
+
+These models are **simplified versions of real models**. They are introduced to demonstrate the building blocks. The couplings and lineshape parameters are illustrative and not fitted to data.
+
+| Model                                                                                                                     | Reaction                                                    | Frame               | What it shows                                |
+| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------- | -------------------------------------------- |
+| [`b2pipipi`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/b2pipipi.json)           | $B^-\to\pi^-\pi^+\pi^-$                                     | `none`              | identical particles                          |
+| [`lc2ppik`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/lc2ppik.json)             | $\Lambda_c^+\to p\pi^+K^-$                                  | `none`              | two topologies with spin                     |
+| [`pin2pin`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/pin2pin.json)             | $\pi N\to\pi N$                                             | `beam`              | coherent sum over $J$                        |
+| [`pp2ppkk`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/pp2ppkk.json)             | $pp\to ppK^+K^-$                                            | `beam`              | spins in the initial state                   |
+| [`pip2x3pi_bin`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/pip2x3pi_bin.json)   | $\pi^-p\to(\pi^-\pi^+\pi^-)p$                               | `gottfried_jackson` | reflectivity, one bin of $m_{3\pi}$ and $t'$ |
+| [`pip2x3pi_full`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/pip2x3pi_full.json) | the same                                                    | `gottfried_jackson` | dependence on $m_{3\pi}$ and $t'$            |
+| [`gp2x3pi`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/gp2x3pi.json)             | $\gamma p\to(\pi^+\pi^-\pi^+)n$                             | `helicity`          | polarized beam                               |
+| [`gp2etapi`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/gp2etapi.json)           | $\gamma p\to(\eta\pi^0)p$                                   | `helicity`          | polarized beam, reflectivity waves           |
+| [`pp2lambda`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/pp2lambda.json)         | $pp\to\Lambda X$, $\Lambda\to p\pi^-$                       | `helicity`          | polarization from production                 |
+| [`xib2lckpi`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/models/building-blocks/xib2lckpi.json)         | $\Xi_b^-\to\Lambda_c^+K^-\pi^-$, $\Lambda_c^+\to pK^-\pi^+$ | `none`, `helicity`  | two chained blocks                           |
+
+Each file has checksums of the intensity and of the PDF for two validation points. Its structure is given by [`schema-building-blocks.json`](https://github.com/RUB-EP1/amplitude-serialization/blob/main/schema-building-blocks.json).
+
+### Decays
+
+For $B\to3\pi$ and $\Lambda_c\to p\pi K$, the amplitudes of all chains are added and squared, and the squares are added over the helicities:
+
+$$
+I=\sum_{\lambda_0,\lambda_p}\Big|\sum_i c_i\,g_i\,T_i\Big|^2 .
+$$
+
+For $\Xi_b\to\Lambda_cK\pi$ with $\Lambda_c\to pK\pi$, the sum over the $\Lambda_c$ helicity is inside the square:
+
+$$
+I=\sum_{\lambda_0,\lambda_p}\Big|\sum_{\lambda_{\Lambda_c}}T^{\Xi_b}_{\lambda_0\lambda_{\Lambda_c}}\;g\;T^{\Lambda_c}_{\lambda_{\Lambda_c}\lambda_p}\Big|^2 .
+$$
+
+### Two particles to a resonance
+
+For $\pi N\to\pi N$ and $pp\to ppK^+K^-$ the total $J$ is summed coherently. The production coefficients $c^J$ carry the spins of the incoming particles, as a `categorical` function:
+
+$$
+I=\sum_{\lambda_a\lambda_b}\sum_{\lambda_f}\Big|\sum_{J,M} c^J_{\lambda_a\lambda_b;M}\;g\;T^J_{M;\lambda_f}\Big|^2 .
+$$
+
+### Diffractive production of three pions
+
+_Reflectivity_ is not an index of the block. The block is used twice, with $+M$ and $-M$, and the two amplitudes are added with a fixed sign that is written in the file:
+
+$$
+\psi^{\epsilon}_{i}=\sum_{(1\leftrightarrow3)} g_i(m_{\pi\pi})\,\tfrac{1}{\sqrt2}\Big[T_i(M)-\epsilon P(-1)^{J-M}\,T_i(-M)\Big]\quad(M>0).
+$$
+
+For $M=0$, $\psi_i$ is the single block $T_i(0)$, and the wave exists only if $\epsilon P(-1)^J=-1$.
+
+_In one bin_ of $m_{3\pi}$ and $t'$, each wave has one complex number. Waves with the same $\epsilon$ interfere, the two reflectivities do not:
+
+$$
+I=\sum_{\epsilon}\Big|\sum_i c_i\,\psi^\epsilon_i\Big|^2+I_{\mathrm{flat}} .
+$$
+
+The angles and $m_{\pi\pi}$ come from the four-vectors of each event, with its own $m_{3\pi}$ and $t'$. The bin is only a range in `domains`.
+
+_In the full model_, the same $\psi_i$ are multiplied by functions, $c_i\to c_i\,f_i(t')\,X_i(m_{3\pi})$. Here $t'$ is computed from the beam, the target and the three pions. The factor $f_i$ contains $(t')^{|M|/2}$, so waves with $M=1$ vanish in the forward direction. In `pip2x3pi_bin`, each number is the value of these functions at the center of the bin.
+
+### Photoproduction
+
+A partially polarized beam is two incoherent pure states $r$ with weights $(1\pm P_\gamma)/2$:
+
+$$
+I=\sum_{r=\parallel,\perp}\ \sum_{\lambda_N}\Big|\sum_{\lambda_\gamma}\gamma^{r}_{\lambda_\gamma}(\Phi)\sum_{i,M}V^i_{\lambda_N\lambda_\gamma M}\,g_i\,T^i_M\Big|^2 .
+$$
+
+The angle $\Phi$ between the polarization and the production plane is an extra variable of the event. It enters only through $\gamma^{r}_{\pm}\propto e^{\mp i\Phi}$, never through $T$. In the reflectivity basis, the sum over the nucleon helicities $\lambda_N$ must be explicit, because it removes the interference between opposite reflectivities.
+
+### Polarized hyperon
+
+Production is not modelled. A polarization $\mathcal P$ along the normal to the production plane is two incoherent terms $r=\pm$:
+
+$$
+I=\sum_{r,\lambda_p}\Big|\sum_{\lambda_0}C^{r}_{\lambda_0}A_{\lambda_0\lambda_p}\Big|^2,\qquad C^{\pm}=\sqrt{\tfrac{1\pm\mathcal P}{2}}\;\tfrac{1}{\sqrt2}\,(1,\pm i)\ \text{ for }\lambda_0=(+\tfrac12,-\tfrac12).
+$$
+
+## Open points
+
+1. **HS³.** The new functions, complex values, four-vectors and `explicit_sample` need a proposal there, and `categorical` would have to accept summed indices. Categories are plain labels in HS³, so the block must define that `"+1/2"` means one half. The example files follow the structure of HS³ but do not conform to a released version. They therefore have no `hs3_version`.
+2. **Undefined axes.** If $\vec w$ and $\hat z$ are parallel, for example when $X$ is produced exactly forward, the frame does not exist. An implementation needs a rule for this case.
+3. **Massless particles** have no rest frame. Their final helicities need a separate alignment rule, as in $\Lambda_b\to pK\gamma$.
+4. **Sign of half-integer spins.** Axes fix a rotation only up to $2\pi$. Wigner rotations between topologies must be composed along the decay path, not read off from the axes.
+5. **Orbital momentum appears twice**, in $T$ and in the barrier factor inside $g$. The format should say who checks that they agree.
+6. **Resonances that include the recoil**, such as $\Delta\to p\pi$ in $\pi p\to(3\pi)p$, do not fit with $X=3\pi$. The recoil must then become one of the final-state momenta.
+7. **Relation to the current format.** The `decay_description` could stay as a short form that expands into these blocks.

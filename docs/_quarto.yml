@@ -37,6 +37,7 @@ website:
       - href: index.md
         text: Home
       - description.md
+      - building-blocks.md
       - HS3.md
       - href: explorer/index.html
         text: Explore models

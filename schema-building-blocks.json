@@ -1,0 +1,738 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Amplitude models from building blocks",
+  "description": "Structure of the example models in models/building-blocks, as described in docs/building-blocks.md. References between objects are not checked.",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": ["description"]
+    },
+    "distributions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Distribution"
+      },
+      "minItems": 1
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Function"
+      },
+      "minItems": 1
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/definitions/Name"
+          },
+          "type": {
+            "const": "product_domain"
+          },
+          "axes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Axis"
+            },
+            "minItems": 1
+          }
+        },
+        "required": ["name", "type", "axes"],
+        "additionalProperties": false
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/definitions/Name"
+          },
+          "type": {
+            "const": "unbinned"
+          },
+          "axes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Axis"
+            },
+            "minItems": 1
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": ["number", "string"]
+              }
+            },
+            "minItems": 1
+          },
+          "weights": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": ["name", "type", "axes", "entries"],
+        "additionalProperties": false
+      }
+    },
+    "parameter_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/definitions/Name"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "$ref": "#/definitions/Name"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": ["name", "value"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["name", "parameters"],
+        "additionalProperties": false
+      }
+    },
+    "misc": {
+      "type": "object",
+      "properties": {
+        "amplitude_model_checksums": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "function": {
+                "$ref": "#/definitions/Name"
+              },
+              "distribution": {
+                "$ref": "#/definitions/Name"
+              },
+              "point": {
+                "$ref": "#/definitions/Name"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": ["point", "value"],
+            "oneOf": [
+              {
+                "required": ["function"]
+              },
+              {
+                "required": ["distribution"]
+              }
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "required": ["metadata", "distributions", "functions", "data"],
+  "additionalProperties": false,
+  "definitions": {
+    "Name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ComplexNumber": {
+      "type": "object",
+      "properties": {
+        "re": {
+          "type": "number"
+        },
+        "im": {
+          "type": "number"
+        }
+      },
+      "required": ["re", "im"],
+      "additionalProperties": false
+    },
+    "Spin": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*(/2)?)$"
+    },
+    "Projection": {
+      "type": "string",
+      "pattern": "^(0|[+-][1-9][0-9]*(/2)?)$"
+    },
+    "Topology": {
+      "description": "Position in the list of momenta, or a pair of topologies.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Topology"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "Axis": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/Name"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "Distribution": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/Name"
+        },
+        "type": {
+          "const": "density_function_dist"
+        },
+        "function": {
+          "$ref": "#/definitions/Name"
+        },
+        "normalization": {
+          "type": "object",
+          "description": "Weighted sample that replaces the normalization integral.",
+          "properties": {
+            "type": {
+              "const": "explicit_sample"
+            },
+            "data": {
+              "$ref": "#/definitions/Name"
+            }
+          },
+          "required": ["type", "data"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["name", "type", "function", "normalization"],
+      "additionalProperties": false
+    },
+    "Frame": {
+      "description": "Defines the spin quantization axes of the decaying system.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Free choice of axes: unpolarized decay.",
+          "properties": {
+            "type": {
+              "const": "none"
+            }
+          },
+          "required": ["type"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "z along the beam, free choice of the xz plane.",
+          "properties": {
+            "type": {
+              "const": "beam"
+            },
+            "beam": {
+              "$ref": "#/definitions/Name"
+            }
+          },
+          "required": ["type", "beam"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "z along the beam, target in the xz plane with negative x component.",
+          "properties": {
+            "type": {
+              "const": "gottfried_jackson"
+            },
+            "beam": {
+              "$ref": "#/definitions/Name"
+            },
+            "target": {
+              "$ref": "#/definitions/Name"
+            }
+          },
+          "required": ["type", "beam", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "z opposite to the parent, plane vector in the xz plane with the given sign of the x component.",
+          "properties": {
+            "type": {
+              "const": "helicity"
+            },
+            "parent": {
+              "$ref": "#/definitions/Name"
+            },
+            "plane": {
+              "$ref": "#/definitions/Name"
+            },
+            "plane_px": {
+              "enum": ["+", "-"],
+              "default": "-"
+            }
+          },
+          "required": ["type", "parent", "plane"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Vertex": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "node": {
+              "$ref": "#/definitions/Topology"
+            },
+            "type": {
+              "const": "ls"
+            },
+            "l": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "s": {
+              "$ref": "#/definitions/Spin"
+            }
+          },
+          "required": ["node", "type", "l", "s"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "node": {
+              "$ref": "#/definitions/Topology"
+            },
+            "type": {
+              "const": "helicity"
+            },
+            "helicities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": ["node", "type", "helicities"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "node": {
+              "$ref": "#/definitions/Topology"
+            },
+            "type": {
+              "const": "parity"
+            },
+            "helicities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "parity_factor": {
+              "enum": ["+", "-"]
+            }
+          },
+          "required": ["node", "type", "helicities", "parity_factor"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Function": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Four-vector (E, px, py, pz).",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "four_vector"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/definitions/Name"
+                  }
+                ]
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": ["name", "type", "components"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "E^2 - p^2 of a four-vector.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "mass_squared"
+            },
+            "vector": {
+              "$ref": "#/definitions/Name"
+            }
+          },
+          "required": ["name", "type", "vector"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Sum of numbers, functions or four-vectors.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "sum"
+            },
+            "summands": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/definitions/ComplexNumber"
+                  },
+                  {
+                    "$ref": "#/definitions/Name"
+                  }
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["name", "type", "summands"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Product of numbers and functions; one factor may be a four-vector.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "product"
+            },
+            "factors": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/definitions/ComplexNumber"
+                  },
+                  {
+                    "$ref": "#/definitions/Name"
+                  }
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["name", "type", "factors"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "HS3 generic expression; 1im is the imaginary unit.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "generic"
+            },
+            "expression": {
+              "type": "string"
+            }
+          },
+          "required": ["name", "type", "expression"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "One value for each combination of categories.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "categorical"
+            },
+            "categorical_variable": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Name"
+              },
+              "minItems": 1
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "function": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/definitions/ComplexNumber"
+                      },
+                      {
+                        "$ref": "#/definitions/Name"
+                      }
+                    ]
+                  }
+                },
+                "required": ["key", "function"],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["name", "type", "categorical_variable", "components"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Squared modulus of a complex function.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "abs2"
+            },
+            "argument": {
+              "$ref": "#/definitions/Name"
+            }
+          },
+          "required": ["name", "type", "argument"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Sum over all categories of the given axes.",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "sum_over"
+            },
+            "summand": {
+              "$ref": "#/definitions/Name"
+            },
+            "indices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Name"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": ["name", "type", "summand", "indices"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Amplitude block T(momenta; discrete indices; frame).",
+          "properties": {
+            "name": {
+              "$ref": "#/definitions/Name"
+            },
+            "type": {
+              "const": "spin_amplitude"
+            },
+            "momenta": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Name"
+              },
+              "minItems": 2
+            },
+            "frame": {
+              "$ref": "#/definitions/Frame"
+            },
+            "spin": {
+              "$ref": "#/definitions/Spin"
+            },
+            "final_spins": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Spin"
+              },
+              "minItems": 2
+            },
+            "projection": {
+              "description": "Name of a categorical axis, a fixed value, or null for spin 0.",
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Name"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "$ref": "#/definitions/Projection"
+                    }
+                  },
+                  "required": ["value"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "final_helicities": {
+              "type": "array",
+              "items": {
+                "description": "Name of a categorical axis, a fixed value, or null for spin 0.",
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/Name"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/definitions/Projection"
+                      }
+                    },
+                    "required": ["value"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minItems": 2
+            },
+            "topology": {
+              "$ref": "#/definitions/Topology"
+            },
+            "reference_topology": {
+              "$ref": "#/definitions/Topology"
+            },
+            "intermediate": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "node": {
+                    "$ref": "#/definitions/Topology"
+                  },
+                  "spin": {
+                    "$ref": "#/definitions/Spin"
+                  }
+                },
+                "required": ["node", "spin"],
+                "additionalProperties": false
+              }
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Vertex"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "name",
+            "type",
+            "momenta",
+            "frame",
+            "spin",
+            "final_spins",
+            "projection",
+            "final_helicities",
+            "topology",
+            "intermediate",
+            "vertices"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

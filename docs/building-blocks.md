@@ -64,8 +64,7 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
   "name": "T_Lc",
   "type": "spin_amplitude",
   "momenta": ["p1", "p2", "p3", "p_LcK", "p_Xib"],
-  "projection": "lambda_Lc",
-  "helicities": ["lambda_p", null, null],
+  "categorical_variable": ["lambda_Lc", "lambda_p", null, null],
   "initial": [
     {
       "index": 4,
@@ -98,7 +97,7 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
     "z": -4,
     "y": [5, 4]
   },
-  "spin": "1/2",
+  "total_spin": "1/2",
   "topology": [[1, 2], 3],
   "intermediate": [
     {
@@ -126,10 +125,11 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
 The arguments of the function are arrays:
 
 - `momenta` are the names of the four-vectors. The vector at position $i$ belongs to the particle with index $i$, counted from 1. A vector may be a sum of other vectors.
-- `projection` is $\lambda_0$, and `helicities` are $\lambda_1,\dots,\lambda_n$. They name categorical axes of the document, with categories such as `"-1/2"` and `"+1/2"`. An index can also be fixed, as in `{ "value": "+1" }`. It is `null` for spin 0.
+- `categorical_variable` are the names of the categorical variables for $\lambda_0,\lambda_1,\dots,\lambda_n$: first the projection of `total_spin`, then the helicities of the final-state particles in the order of their indices. The field has the same name and meaning as in the `categorical` function. The variables are declared as categorical axes in a domain, with categories from $-j$ to $+j$, such as `"-1/2"` and `"+1/2"`. An entry can also be a fixed value, as in `{ "value": "+1" }`. For spin 0 it is `null`, or a variable with the single category `"0"`.
 
 The rest describes the reaction:
 
+- `total_spin` is the spin $J$ of the decaying system $X$.
 - `final` lists the final-state particles, and `initial` the particles or systems that exist before $X$, such as the beam, the target, or the system that $X$ comes from. They have an `index`, a `name` and a `spin`, as in the [format description](description.md). The topology and the frame refer to the indices.
 - `initial` only sets the axes. It can be omitted, and the `spin` is optional there, because $T$ does not depend on it.
 - `reference_topology` is optional and equal to `topology` by default.

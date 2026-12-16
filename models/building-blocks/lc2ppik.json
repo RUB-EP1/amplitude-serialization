@@ -63,8 +63,7 @@
       "name": "T_L1520",
       "type": "spin_amplitude",
       "momenta": ["p_p", "p_pi", "p_K"],
-      "projection": "lambda_Lc",
-      "helicities": ["lambda_p", null, null],
+      "categorical_variable": ["lambda_Lc", "lambda_p", null, null],
       "final": [
         {
           "index": 1,
@@ -82,7 +81,7 @@
           "spin": "0"
         }
       ],
-      "spin": "1/2",
+      "total_spin": "1/2",
       "topology": [[3, 1], 2],
       "intermediate": [
         {
@@ -109,8 +108,7 @@
       "name": "T_Kstar",
       "type": "spin_amplitude",
       "momenta": ["p_p", "p_pi", "p_K"],
-      "projection": "lambda_Lc",
-      "helicities": ["lambda_p", null, null],
+      "categorical_variable": ["lambda_Lc", "lambda_p", null, null],
       "final": [
         {
           "index": 1,
@@ -128,7 +126,7 @@
           "spin": "0"
         }
       ],
-      "spin": "1/2",
+      "total_spin": "1/2",
       "topology": [[2, 3], 1],
       "reference_topology": [[3, 1], 2],
       "intermediate": [

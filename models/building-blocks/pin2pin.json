@@ -33,8 +33,7 @@
       "name": "T_S11",
       "type": "spin_amplitude",
       "momenta": ["q_pi", "q_N", "pA"],
-      "projection": "M_S11",
-      "helicities": [null, "lambda_out"],
+      "categorical_variable": ["M_S11", null, "lambda_out"],
       "initial": [
         {
           "index": 3,
@@ -57,7 +56,7 @@
       "frame": {
         "z": 3
       },
-      "spin": "1/2",
+      "total_spin": "1/2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -119,8 +118,7 @@
       "name": "T_P33",
       "type": "spin_amplitude",
       "momenta": ["q_pi", "q_N", "pA"],
-      "projection": "M_P33",
-      "helicities": [null, "lambda_out"],
+      "categorical_variable": ["M_P33", null, "lambda_out"],
       "initial": [
         {
           "index": 3,
@@ -143,7 +141,7 @@
       "frame": {
         "z": 3
       },
-      "spin": "3/2",
+      "total_spin": "3/2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -221,8 +219,7 @@
       "name": "T_D13",
       "type": "spin_amplitude",
       "momenta": ["q_pi", "q_N", "pA"],
-      "projection": "M_D13",
-      "helicities": [null, "lambda_out"],
+      "categorical_variable": ["M_D13", null, "lambda_out"],
       "initial": [
         {
           "index": 3,
@@ -245,7 +242,7 @@
       "frame": {
         "z": 3
       },
-      "spin": "3/2",
+      "total_spin": "3/2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [

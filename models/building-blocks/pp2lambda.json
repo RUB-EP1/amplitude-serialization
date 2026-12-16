@@ -43,8 +43,7 @@
       "name": "T_plus",
       "type": "spin_amplitude",
       "momenta": ["p_p", "p_pi", "p_total", "pA"],
-      "projection": "lambda_L",
-      "helicities": ["lambda_p", null],
+      "categorical_variable": ["lambda_L", "lambda_p", null],
       "initial": [
         {
           "index": 3,
@@ -72,7 +71,7 @@
         "z": -3,
         "y": [3, 4]
       },
-      "spin": "1/2",
+      "total_spin": "1/2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -87,8 +86,7 @@
       "name": "T_minus",
       "type": "spin_amplitude",
       "momenta": ["p_p", "p_pi", "p_total", "pA"],
-      "projection": "lambda_L",
-      "helicities": ["lambda_p", null],
+      "categorical_variable": ["lambda_L", "lambda_p", null],
       "initial": [
         {
           "index": 3,
@@ -116,7 +114,7 @@
         "z": -3,
         "y": [3, 4]
       },
-      "spin": "1/2",
+      "total_spin": "1/2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [

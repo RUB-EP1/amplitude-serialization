@@ -153,10 +153,14 @@
       "name": "T_1pp0p_1",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "0"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "0"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -190,7 +194,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -222,10 +226,14 @@
       "name": "T_1pp0p_3",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "0"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "0"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -259,7 +267,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -296,10 +304,14 @@
       "name": "T_1pp1p_1_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -333,7 +345,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -360,10 +372,14 @@
       "name": "T_1pp1p_1_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -397,7 +413,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -439,10 +455,14 @@
       "name": "T_1pp1p_3_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -476,7 +496,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -503,10 +523,14 @@
       "name": "T_1pp1p_3_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -540,7 +564,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -587,10 +611,14 @@
       "name": "T_2pp1p_1_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -624,7 +652,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "2",
+      "total_spin": "2",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -651,10 +679,14 @@
       "name": "T_2pp1p_1_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -688,7 +720,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "2",
+      "total_spin": "2",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -730,10 +762,14 @@
       "name": "T_2pp1p_3_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -767,7 +803,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "2",
+      "total_spin": "2",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -794,10 +830,14 @@
       "name": "T_2pp1p_3_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -831,7 +871,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "2",
+      "total_spin": "2",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -878,10 +918,14 @@
       "name": "T_1pp1m_1_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -915,7 +959,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -942,10 +986,14 @@
       "name": "T_1pp1m_1_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -979,7 +1027,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -1021,10 +1069,14 @@
       "name": "T_1pp1m_3_plusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "+1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -1058,7 +1110,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -1085,10 +1137,14 @@
       "name": "T_1pp1m_3_minusM",
       "type": "spin_amplitude",
       "momenta": ["p1", "p2", "p3", "pA", "pB"],
-      "projection": {
-        "value": "-1"
-      },
-      "helicities": [null, null, null],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
       "initial": [
         {
           "index": 4,
@@ -1122,7 +1178,7 @@
         "z": 4,
         "y": [5, 4]
       },
-      "spin": "1",
+      "total_spin": "1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {

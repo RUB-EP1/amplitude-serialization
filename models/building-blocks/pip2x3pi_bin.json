@@ -152,30 +152,37 @@
     {
       "name": "T_1pp0p_1",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "0"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -204,10 +211,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "0"
-      }
+      ]
     },
     {
       "name": "1pp0p_1",
@@ -217,30 +221,37 @@
     {
       "name": "T_1pp0p_3",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "0"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -269,10 +280,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "0"
-      }
+      ]
     },
     {
       "name": "1pp0p_3",
@@ -287,30 +295,37 @@
     {
       "name": "T_1pp1p_1_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -339,38 +354,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_1pp1p_1_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -399,10 +418,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "1pp1p_1_plusM",
@@ -422,30 +438,37 @@
     {
       "name": "T_1pp1p_3_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -474,38 +497,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_1pp1p_3_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -534,10 +561,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "1pp1p_3_plusM",
@@ -562,30 +586,37 @@
     {
       "name": "T_2pp1p_1_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -614,38 +645,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_2pp1p_1_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -674,10 +709,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "2pp1p_1_plusM",
@@ -697,30 +729,37 @@
     {
       "name": "T_2pp1p_3_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -749,38 +788,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_2pp1p_3_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -809,10 +852,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "2pp1p_3_plusM",
@@ -837,30 +877,37 @@
     {
       "name": "T_1pp1m_1_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -889,38 +936,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_1pp1m_1_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -949,10 +1000,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "1pp1m_1_plusM",
@@ -972,30 +1020,37 @@
     {
       "name": "T_1pp1m_3_plusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "+1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -1024,38 +1079,42 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "+1"
-      }
+      ]
     },
     {
       "name": "T_1pp1m_3_minusM",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "projection": {
+        "value": "-1"
+      },
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "pi-",
+          "spin": "0"
         },
         {
           "index": 5,
-          "momentum": "pB"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -1084,10 +1143,7 @@
           "l": "1",
           "s": "0"
         }
-      ],
-      "projection": {
-        "value": "-1"
-      }
+      ]
     },
     {
       "name": "1pp1m_3_plusM",

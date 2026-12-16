@@ -32,30 +32,32 @@
     {
       "name": "T_S11",
       "type": "spin_amplitude",
+      "momenta": ["q_pi", "q_N", "pA"],
+      "projection": "M_S11",
+      "helicities": [null, "lambda_out"],
       "initial": [
         {
           "index": 3,
-          "momentum": "pA"
+          "name": "pi",
+          "spin": "0"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "q_pi",
+          "name": "pi",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "q_N",
-          "spin": "1/2",
-          "helicity": "lambda_out"
+          "name": "N",
+          "spin": "1/2"
         }
       ],
       "frame": {
         "z": 3
       },
       "spin": "1/2",
-      "projection": "M_S11",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -116,30 +118,32 @@
     {
       "name": "T_P33",
       "type": "spin_amplitude",
+      "momenta": ["q_pi", "q_N", "pA"],
+      "projection": "M_P33",
+      "helicities": [null, "lambda_out"],
       "initial": [
         {
           "index": 3,
-          "momentum": "pA"
+          "name": "pi",
+          "spin": "0"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "q_pi",
+          "name": "pi",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "q_N",
-          "spin": "1/2",
-          "helicity": "lambda_out"
+          "name": "N",
+          "spin": "1/2"
         }
       ],
       "frame": {
         "z": 3
       },
       "spin": "3/2",
-      "projection": "M_P33",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -216,30 +220,32 @@
     {
       "name": "T_D13",
       "type": "spin_amplitude",
+      "momenta": ["q_pi", "q_N", "pA"],
+      "projection": "M_D13",
+      "helicities": [null, "lambda_out"],
       "initial": [
         {
           "index": 3,
-          "momentum": "pA"
+          "name": "pi",
+          "spin": "0"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "q_pi",
+          "name": "pi",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "q_N",
-          "spin": "1/2",
-          "helicity": "lambda_out"
+          "name": "N",
+          "spin": "1/2"
         }
       ],
       "frame": {
         "z": 3
       },
       "spin": "3/2",
-      "projection": "M_D13",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [

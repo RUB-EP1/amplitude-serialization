@@ -63,31 +63,34 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
 {
   "name": "T_Lc",
   "type": "spin_amplitude",
+  "momenta": ["p1", "p2", "p3", "p_LcK", "p_Xib"],
+  "projection": "lambda_Lc",
+  "helicities": ["lambda_p", null, null],
   "initial": [
     {
       "index": 4,
-      "momentum": "p_LcK"
+      "name": "Lambda_c+ K-"
     },
     {
       "index": 5,
-      "momentum": "p_Xib"
+      "name": "Xi_b-",
+      "spin": "1/2"
     }
   ],
   "final": [
     {
       "index": 1,
-      "momentum": "p1",
-      "spin": "1/2",
-      "helicity": "lambda_p"
+      "name": "p",
+      "spin": "1/2"
     },
     {
       "index": 2,
-      "momentum": "p2",
+      "name": "K-",
       "spin": "0"
     },
     {
       "index": 3,
-      "momentum": "p3",
+      "name": "pi+",
       "spin": "0"
     }
   ],
@@ -96,7 +99,6 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
     "y": [5, 4]
   },
   "spin": "1/2",
-  "projection": "lambda_Lc",
   "topology": [[1, 2], 3],
   "intermediate": [
     {
@@ -121,10 +123,15 @@ The product includes $\sqrt{2J+1}$ for $X$ itself, which the current format does
 }
 ```
 
-- Every particle has an explicit `index`, unique within the block. The topology and the frame refer to these indices.
-- `final` lists the final-state particles with their spins. `initial` lists momenta that exist before $X$, such as the beam, the target, or the system that $X$ comes from. They only set the axes, and can be omitted.
-- A `momentum` is the name of a four-vector, which may be a sum of other four-vectors.
-- `projection` and `helicity` name categorical axes of the document, with categories such as `"-1/2"` and `"+1/2"`. An index can also be fixed, as in `{ "value": "+1" }`. They are absent for spin 0.
+The arguments of the function are arrays:
+
+- `momenta` are the names of the four-vectors. The vector at position $i$ belongs to the particle with index $i$, counted from 1. A vector may be a sum of other vectors.
+- `projection` is $\lambda_0$, and `helicities` are $\lambda_1,\dots,\lambda_n$. They name categorical axes of the document, with categories such as `"-1/2"` and `"+1/2"`. An index can also be fixed, as in `{ "value": "+1" }`. It is `null` for spin 0.
+
+The rest describes the reaction:
+
+- `final` lists the final-state particles, and `initial` the particles or systems that exist before $X$, such as the beam, the target, or the system that $X$ comes from. They have an `index`, a `name` and a `spin`, as in the [format description](description.md). The topology and the frame refer to the indices.
+- `initial` only sets the axes. It can be omitted, and the `spin` is optional there, because $T$ does not depend on it.
 - `reference_topology` is optional and equal to `topology` by default.
 
 ## The frame

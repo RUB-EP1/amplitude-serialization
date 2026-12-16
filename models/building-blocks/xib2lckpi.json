@@ -72,26 +72,27 @@
     {
       "name": "T_Xib",
       "type": "spin_amplitude",
+      "momenta": ["p_Lc", "p4", "p5"],
+      "projection": "lambda_Xib",
+      "helicities": ["lambda_Lc", null, null],
       "final": [
         {
           "index": 1,
-          "momentum": "p_Lc",
-          "spin": "1/2",
-          "helicity": "lambda_Lc"
+          "name": "Lambda_c+",
+          "spin": "1/2"
         },
         {
           "index": 2,
-          "momentum": "p4",
+          "name": "K-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p5",
+          "name": "pi-",
           "spin": "0"
         }
       ],
       "spin": "1/2",
-      "projection": "lambda_Xib",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -117,31 +118,34 @@
     {
       "name": "T_Lc",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p_LcK", "p_Xib"],
+      "projection": "lambda_Lc",
+      "helicities": ["lambda_p", null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "p_LcK"
+          "name": "Lambda_c+ K-"
         },
         {
           "index": 5,
-          "momentum": "p_Xib"
+          "name": "Xi_b-",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
-          "spin": "1/2",
-          "helicity": "lambda_p"
+          "name": "p",
+          "spin": "1/2"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "K-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi+",
           "spin": "0"
         }
       ],
@@ -150,7 +154,6 @@
         "y": [5, 4]
       },
       "spin": "1/2",
-      "projection": "lambda_Lc",
       "topology": [[1, 2], 3],
       "intermediate": [
         {

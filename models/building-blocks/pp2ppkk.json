@@ -42,33 +42,35 @@
     {
       "name": "T_J0",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p4", "pA"],
+      "projection": null,
+      "helicities": ["lambda_1", "lambda_2", null, null],
       "initial": [
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
-          "spin": "1/2",
-          "helicity": "lambda_1"
+          "name": "p",
+          "spin": "1/2"
         },
         {
           "index": 2,
-          "momentum": "p2",
-          "spin": "1/2",
-          "helicity": "lambda_2"
+          "name": "p",
+          "spin": "1/2"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "K+",
           "spin": "0"
         },
         {
           "index": 4,
-          "momentum": "p4",
+          "name": "K-",
           "spin": "0"
         }
       ],
@@ -117,33 +119,35 @@
     {
       "name": "T_J2",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p4", "pA"],
+      "projection": "M2",
+      "helicities": ["lambda_1", "lambda_2", null, null],
       "initial": [
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "p",
+          "spin": "1/2"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
-          "spin": "1/2",
-          "helicity": "lambda_1"
+          "name": "p",
+          "spin": "1/2"
         },
         {
           "index": 2,
-          "momentum": "p2",
-          "spin": "1/2",
-          "helicity": "lambda_2"
+          "name": "p",
+          "spin": "1/2"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "K+",
           "spin": "0"
         },
         {
           "index": 4,
-          "momentum": "p4",
+          "name": "K-",
           "spin": "0"
         }
       ],
@@ -151,7 +155,6 @@
         "z": 5
       },
       "spin": "2",
-      "projection": "M2",
       "topology": [
         [1, 4],
         [2, 3]

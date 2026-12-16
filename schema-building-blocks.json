@@ -581,8 +581,27 @@
             "type": {
               "const": "spin_amplitude"
             },
+            "momenta": {
+              "description": "Four-vectors passed to the function. The vector at position i belongs to the particle with index i, counted from 1.",
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Name"
+              },
+              "minItems": 2
+            },
+            "projection": {
+              "$ref": "#/definitions/Selection"
+            },
+            "helicities": {
+              "description": "Helicities of the final-state particles, at the position of their index.",
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Selection"
+              },
+              "minItems": 2
+            },
             "initial": {
-              "description": "Momenta that exist before the decaying system, such as beam and target. They only set the axes.",
+              "description": "Particles or systems that exist before the decaying system, such as beam and target. They only set the axes.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -590,11 +609,15 @@
                   "index": {
                     "$ref": "#/definitions/Index"
                   },
-                  "momentum": {
-                    "$ref": "#/definitions/Name"
+                  "name": {
+                    "description": "Label of the particle.",
+                    "type": "string"
+                  },
+                  "spin": {
+                    "$ref": "#/definitions/Spin"
                   }
                 },
-                "required": ["index", "momentum"],
+                "required": ["index", "name"],
                 "additionalProperties": false
               },
               "minItems": 1
@@ -607,32 +630,15 @@
                   "index": {
                     "$ref": "#/definitions/Index"
                   },
-                  "momentum": {
-                    "$ref": "#/definitions/Name"
+                  "name": {
+                    "description": "Label of the particle.",
+                    "type": "string"
                   },
                   "spin": {
                     "$ref": "#/definitions/Spin"
-                  },
-                  "helicity": {
-                    "description": "Name of a categorical axis, or a fixed value. Absent for spin 0.",
-                    "anyOf": [
-                      {
-                        "$ref": "#/definitions/Name"
-                      },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "value": {
-                            "$ref": "#/definitions/Projection"
-                          }
-                        },
-                        "required": ["value"],
-                        "additionalProperties": false
-                      }
-                    ]
                   }
                 },
-                "required": ["index", "momentum", "spin"],
+                "required": ["index", "name", "spin"],
                 "additionalProperties": false
               },
               "minItems": 2
@@ -642,24 +648,6 @@
             },
             "spin": {
               "$ref": "#/definitions/Spin"
-            },
-            "projection": {
-              "description": "Name of a categorical axis, or a fixed value. Absent for spin 0.",
-              "anyOf": [
-                {
-                  "$ref": "#/definitions/Name"
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "value": {
-                      "$ref": "#/definitions/Projection"
-                    }
-                  },
-                  "required": ["value"],
-                  "additionalProperties": false
-                }
-              ]
             },
             "topology": {
               "$ref": "#/definitions/Topology"
@@ -694,6 +682,9 @@
           "required": [
             "name",
             "type",
+            "momenta",
+            "projection",
+            "helicities",
             "final",
             "spin",
             "topology",
@@ -708,6 +699,27 @@
       "description": "Index of a particle, as given in \"initial\" or \"final\". Indices are unique within a block.",
       "type": "integer",
       "minimum": 1
+    },
+    "Selection": {
+      "description": "Name of a categorical axis, a fixed value, or null for spin 0.",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Name"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/Projection"
+            }
+          },
+          "required": ["value"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   }
 }

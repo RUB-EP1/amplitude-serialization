@@ -72,30 +72,34 @@
     {
       "name": "T_a1_1",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p_total", "pA"],
+      "projection": "M1",
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi+",
           "spin": "0"
         }
       ],
@@ -104,7 +108,6 @@
         "y": [4, 5]
       },
       "spin": "1",
-      "projection": "M1",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -130,30 +133,34 @@
     {
       "name": "T_a2_1",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p_total", "pA"],
+      "projection": "M2",
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi+",
           "spin": "0"
         }
       ],
@@ -162,7 +169,6 @@
         "y": [4, 5]
       },
       "spin": "2",
-      "projection": "M2",
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -213,30 +219,34 @@
     {
       "name": "T_a1_3",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p_total", "pA"],
+      "projection": "M1",
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi+",
           "spin": "0"
         }
       ],
@@ -245,7 +255,6 @@
         "y": [4, 5]
       },
       "spin": "1",
-      "projection": "M1",
       "topology": [[3, 2], 1],
       "intermediate": [
         {
@@ -271,30 +280,34 @@
     {
       "name": "T_a2_3",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "p_total", "pA"],
+      "projection": "M2",
+      "helicities": [null, null, null],
       "initial": [
         {
           "index": 4,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 5,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi+",
           "spin": "0"
         }
       ],
@@ -303,7 +316,6 @@
         "y": [4, 5]
       },
       "spin": "2",
-      "projection": "M2",
       "topology": [[3, 2], 1],
       "intermediate": [
         {

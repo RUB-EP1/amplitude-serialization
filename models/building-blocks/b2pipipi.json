@@ -52,20 +52,23 @@
     {
       "name": "T_rho1",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3"],
+      "projection": null,
+      "helicities": [null, null, null],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -95,20 +98,23 @@
     {
       "name": "T_f01",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3"],
+      "projection": null,
+      "helicities": [null, null, null],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -175,20 +181,23 @@
     {
       "name": "T_rho3",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3"],
+      "projection": null,
+      "helicities": [null, null, null],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],
@@ -218,20 +227,23 @@
     {
       "name": "T_f03",
       "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3"],
+      "projection": null,
+      "helicities": [null, null, null],
       "final": [
         {
           "index": 1,
-          "momentum": "p1",
+          "name": "pi-",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p2",
+          "name": "pi+",
           "spin": "0"
         },
         {
           "index": 3,
-          "momentum": "p3",
+          "name": "pi-",
           "spin": "0"
         }
       ],

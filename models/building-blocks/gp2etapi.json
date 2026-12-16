@@ -139,25 +139,29 @@
     {
       "name": "T_0",
       "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi", "p_total", "pA"],
+      "projection": "M_0",
+      "helicities": [null, null],
       "initial": [
         {
           "index": 3,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p_eta",
+          "name": "eta",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p_pi",
+          "name": "pi0",
           "spin": "0"
         }
       ],
@@ -166,7 +170,6 @@
         "y": [3, 4]
       },
       "spin": "0",
-      "projection": "M_0",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -228,25 +231,29 @@
     {
       "name": "T_1",
       "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi", "p_total", "pA"],
+      "projection": "M_1",
+      "helicities": [null, null],
       "initial": [
         {
           "index": 3,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p_eta",
+          "name": "eta",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p_pi",
+          "name": "pi0",
           "spin": "0"
         }
       ],
@@ -255,7 +262,6 @@
         "y": [3, 4]
       },
       "spin": "1",
-      "projection": "M_1",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [
@@ -373,25 +379,29 @@
     {
       "name": "T_2",
       "type": "spin_amplitude",
+      "momenta": ["p_eta", "p_pi", "p_total", "pA"],
+      "projection": "M_2",
+      "helicities": [null, null],
       "initial": [
         {
           "index": 3,
-          "momentum": "p_total"
+          "name": "gamma p"
         },
         {
           "index": 4,
-          "momentum": "pA"
+          "name": "gamma",
+          "spin": "1"
         }
       ],
       "final": [
         {
           "index": 1,
-          "momentum": "p_eta",
+          "name": "eta",
           "spin": "0"
         },
         {
           "index": 2,
-          "momentum": "p_pi",
+          "name": "pi0",
           "spin": "0"
         }
       ],
@@ -400,7 +410,6 @@
         "y": [3, 4]
       },
       "spin": "2",
-      "projection": "M_2",
       "topology": [1, 2],
       "intermediate": [],
       "vertices": [

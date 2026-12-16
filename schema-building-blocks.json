@@ -183,7 +183,7 @@
       "pattern": "^(0|[+-][1-9][0-9]*(/2)?)$"
     },
     "Topology": {
-      "description": "Position in the list of momenta, or a pair of topologies.",
+      "description": "Index of a final-state particle, or a pair of topologies.",
       "anyOf": [
         {
           "type": "integer",
@@ -254,72 +254,29 @@
       "additionalProperties": false
     },
     "Frame": {
-      "description": "Defines the spin quantization axes of the decaying system.",
-      "oneOf": [
-        {
-          "type": "object",
-          "description": "Free choice of axes: unpolarized decay.",
-          "properties": {
-            "type": {
-              "const": "none"
-            }
-          },
-          "required": ["type"],
-          "additionalProperties": false
+      "description": "Spin axes of the decaying system, from the momenta in its rest frame: x = y cross z. Default: z = 1, y = [2, 1].",
+      "type": "object",
+      "properties": {
+        "z": {
+          "description": "Index i for the direction of particle i, -i for the opposite direction.",
+          "type": "integer",
+          "not": {
+            "const": 0
+          }
         },
-        {
-          "type": "object",
-          "description": "z along the beam, free choice of the xz plane.",
-          "properties": {
-            "type": {
-              "const": "beam"
-            },
-            "beam": {
-              "$ref": "#/definitions/Name"
-            }
+        "y": {
+          "description": "Cross product of the momenta of two particles, one of which is the particle of z. Any direction perpendicular to z if absent.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Index"
           },
-          "required": ["type", "beam"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "description": "z along the beam, target in the xz plane with negative x component.",
-          "properties": {
-            "type": {
-              "const": "gottfried_jackson"
-            },
-            "beam": {
-              "$ref": "#/definitions/Name"
-            },
-            "target": {
-              "$ref": "#/definitions/Name"
-            }
-          },
-          "required": ["type", "beam", "target"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "description": "z opposite to the parent, plane vector in the xz plane with the given sign of the x component.",
-          "properties": {
-            "type": {
-              "const": "helicity"
-            },
-            "parent": {
-              "$ref": "#/definitions/Name"
-            },
-            "plane": {
-              "$ref": "#/definitions/Name"
-            },
-            "plane_px": {
-              "enum": ["+", "-"],
-              "default": "-"
-            }
-          },
-          "required": ["type", "parent", "plane"],
-          "additionalProperties": false
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
         }
-      ]
+      },
+      "required": ["z"],
+      "additionalProperties": false
     },
     "Vertex": {
       "oneOf": [
@@ -588,27 +545,30 @@
         },
         {
           "type": "object",
-          "description": "Sum over all categories of the given axes.",
+          "description": "HS3 integral over categorical variables: the sum over all categories of the axes in the domain.",
           "properties": {
             "name": {
               "$ref": "#/definitions/Name"
             },
             "type": {
-              "const": "sum_over"
+              "const": "integral"
             },
-            "summand": {
+            "integrand": {
               "$ref": "#/definitions/Name"
             },
-            "indices": {
+            "variables": {
               "type": "array",
               "items": {
                 "$ref": "#/definitions/Name"
               },
               "minItems": 1,
               "uniqueItems": true
+            },
+            "domain": {
+              "$ref": "#/definitions/Name"
             }
           },
-          "required": ["name", "type", "summand", "indices"],
+          "required": ["name", "type", "integrand", "variables", "domain"],
           "additionalProperties": false
         },
         {
@@ -621,10 +581,59 @@
             "type": {
               "const": "spin_amplitude"
             },
-            "momenta": {
+            "initial": {
+              "description": "Momenta that exist before the decaying system, such as beam and target. They only set the axes.",
               "type": "array",
               "items": {
-                "$ref": "#/definitions/Name"
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "$ref": "#/definitions/Index"
+                  },
+                  "momentum": {
+                    "$ref": "#/definitions/Name"
+                  }
+                },
+                "required": ["index", "momentum"],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "final": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "$ref": "#/definitions/Index"
+                  },
+                  "momentum": {
+                    "$ref": "#/definitions/Name"
+                  },
+                  "spin": {
+                    "$ref": "#/definitions/Spin"
+                  },
+                  "helicity": {
+                    "description": "Name of a categorical axis, or a fixed value. Absent for spin 0.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/Name"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/definitions/Projection"
+                          }
+                        },
+                        "required": ["value"],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": ["index", "momentum", "spin"],
+                "additionalProperties": false
               },
               "minItems": 2
             },
@@ -634,15 +643,8 @@
             "spin": {
               "$ref": "#/definitions/Spin"
             },
-            "final_spins": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/Spin"
-              },
-              "minItems": 2
-            },
             "projection": {
-              "description": "Name of a categorical axis, a fixed value, or null for spin 0.",
+              "description": "Name of a categorical axis, or a fixed value. Absent for spin 0.",
               "anyOf": [
                 {
                   "$ref": "#/definitions/Name"
@@ -656,36 +658,8 @@
                   },
                   "required": ["value"],
                   "additionalProperties": false
-                },
-                {
-                  "type": "null"
                 }
               ]
-            },
-            "final_helicities": {
-              "type": "array",
-              "items": {
-                "description": "Name of a categorical axis, a fixed value, or null for spin 0.",
-                "anyOf": [
-                  {
-                    "$ref": "#/definitions/Name"
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
-                        "$ref": "#/definitions/Projection"
-                      }
-                    },
-                    "required": ["value"],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "minItems": 2
             },
             "topology": {
               "$ref": "#/definitions/Topology"
@@ -720,12 +694,8 @@
           "required": [
             "name",
             "type",
-            "momenta",
-            "frame",
+            "final",
             "spin",
-            "final_spins",
-            "projection",
-            "final_helicities",
             "topology",
             "intermediate",
             "vertices"
@@ -733,6 +703,11 @@
           "additionalProperties": false
         }
       ]
+    },
+    "Index": {
+      "description": "Index of a particle, as given in \"initial\" or \"final\". Indices are unique within a block.",
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

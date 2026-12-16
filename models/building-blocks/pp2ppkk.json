@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: p p -> p p K+ K-. Initial states 3P0 and 3P2, final state Lambda(1520) K+ p. The symmetry of identical protons is not imposed. Frame: beam."
+    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: p p -> p p K+ K-. Initial states 3P0 and 3P2, final state Lambda(1520) K+ p. The symmetry of identical protons is not imposed. Axes: z along the beam."
   },
   "distributions": [
     {
@@ -42,15 +42,40 @@
     {
       "name": "T_J0",
       "type": "spin_amplitude",
-      "momenta": ["p1", "p2", "p3", "p4"],
+      "initial": [
+        {
+          "index": 5,
+          "momentum": "pA"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "momentum": "p1",
+          "spin": "1/2",
+          "helicity": "lambda_1"
+        },
+        {
+          "index": 2,
+          "momentum": "p2",
+          "spin": "1/2",
+          "helicity": "lambda_2"
+        },
+        {
+          "index": 3,
+          "momentum": "p3",
+          "spin": "0"
+        },
+        {
+          "index": 4,
+          "momentum": "p4",
+          "spin": "0"
+        }
+      ],
       "frame": {
-        "type": "beam",
-        "beam": "pA"
+        "z": 5
       },
       "spin": "0",
-      "final_spins": ["1/2", "1/2", "0", "0"],
-      "projection": null,
-      "final_helicities": ["lambda_1", "lambda_2", null, null],
       "topology": [
         [1, 4],
         [2, 3]
@@ -92,15 +117,41 @@
     {
       "name": "T_J2",
       "type": "spin_amplitude",
-      "momenta": ["p1", "p2", "p3", "p4"],
+      "initial": [
+        {
+          "index": 5,
+          "momentum": "pA"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "momentum": "p1",
+          "spin": "1/2",
+          "helicity": "lambda_1"
+        },
+        {
+          "index": 2,
+          "momentum": "p2",
+          "spin": "1/2",
+          "helicity": "lambda_2"
+        },
+        {
+          "index": 3,
+          "momentum": "p3",
+          "spin": "0"
+        },
+        {
+          "index": 4,
+          "momentum": "p4",
+          "spin": "0"
+        }
+      ],
       "frame": {
-        "type": "beam",
-        "beam": "pA"
+        "z": 5
       },
       "spin": "2",
-      "final_spins": ["1/2", "1/2", "0", "0"],
       "projection": "M2",
-      "final_helicities": ["lambda_1", "lambda_2", null, null],
       "topology": [
         [1, 4],
         [2, 3]
@@ -276,9 +327,10 @@
     },
     {
       "name": "sum_J2",
-      "type": "sum_over",
-      "summand": "term_J2",
-      "indices": ["M2"]
+      "type": "integral",
+      "integrand": "term_J2",
+      "variables": ["M2"],
+      "domain": "indices"
     },
     {
       "name": "wave_J2",
@@ -308,9 +360,10 @@
     },
     {
       "name": "intensity",
-      "type": "sum_over",
-      "summand": "A2",
-      "indices": ["lambda_a", "lambda_b", "lambda_1", "lambda_2"]
+      "type": "integral",
+      "integrand": "A2",
+      "variables": ["lambda_a", "lambda_b", "lambda_1", "lambda_2"],
+      "domain": "indices"
     }
   ],
   "domains": [

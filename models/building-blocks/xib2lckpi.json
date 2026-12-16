@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: Xi_b- -> Lambda_c+ K- pi-, Lambda_c+ -> p K- pi+. Two chained blocks with a sum over the Lambda_c helicity; Lambda(1520) in the Lambda_c decay. Frames: none, then helicity."
+    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: Xi_b- -> Lambda_c+ K- pi-, Lambda_c+ -> p K- pi+. Two chained blocks with a sum over the Lambda_c helicity; Lambda(1520) in the Lambda_c decay. Axes: default, then the helicity frame of the Lambda_c."
   },
   "distributions": [
     {
@@ -72,14 +72,26 @@
     {
       "name": "T_Xib",
       "type": "spin_amplitude",
-      "momenta": ["p_Lc", "p4", "p5"],
-      "frame": {
-        "type": "none"
-      },
+      "final": [
+        {
+          "index": 1,
+          "momentum": "p_Lc",
+          "spin": "1/2",
+          "helicity": "lambda_Lc"
+        },
+        {
+          "index": 2,
+          "momentum": "p4",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "momentum": "p5",
+          "spin": "0"
+        }
+      ],
       "spin": "1/2",
-      "final_spins": ["1/2", "0", "0"],
       "projection": "lambda_Xib",
-      "final_helicities": ["lambda_Lc", null, null],
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -105,17 +117,40 @@
     {
       "name": "T_Lc",
       "type": "spin_amplitude",
-      "momenta": ["p1", "p2", "p3"],
+      "initial": [
+        {
+          "index": 4,
+          "momentum": "p_LcK"
+        },
+        {
+          "index": 5,
+          "momentum": "p_Xib"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "momentum": "p1",
+          "spin": "1/2",
+          "helicity": "lambda_p"
+        },
+        {
+          "index": 2,
+          "momentum": "p2",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "momentum": "p3",
+          "spin": "0"
+        }
+      ],
       "frame": {
-        "type": "helicity",
-        "parent": "p_LcK",
-        "plane": "p_Xib",
-        "plane_px": "+"
+        "z": -4,
+        "y": [5, 4]
       },
       "spin": "1/2",
-      "final_spins": ["1/2", "0", "0"],
       "projection": "lambda_Lc",
-      "final_helicities": ["lambda_p", null, null],
       "topology": [[1, 2], 3],
       "intermediate": [
         {
@@ -145,9 +180,10 @@
     },
     {
       "name": "A",
-      "type": "sum_over",
-      "summand": "summand",
-      "indices": ["lambda_Lc"]
+      "type": "integral",
+      "integrand": "summand",
+      "variables": ["lambda_Lc"],
+      "domain": "indices"
     },
     {
       "name": "A2",
@@ -156,9 +192,10 @@
     },
     {
       "name": "intensity",
-      "type": "sum_over",
-      "summand": "A2",
-      "indices": ["lambda_Xib", "lambda_p"]
+      "type": "integral",
+      "integrand": "A2",
+      "variables": ["lambda_Xib", "lambda_p"],
+      "domain": "indices"
     }
   ],
   "domains": [

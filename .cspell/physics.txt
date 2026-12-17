@@ -6,6 +6,7 @@ Dalitz
 diffractively
 Flatté
 Gordan
+Gottfried
 Habermann
 helicities
 helicity
@@ -15,6 +16,7 @@ Katchaev
 lineshape
 lineshapes
 parametrizations
+photoproduction
 recoupling
 recouplings
 Weisskopf

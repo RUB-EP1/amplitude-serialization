@@ -1,0 +1,1719 @@
+{
+  "metadata": {
+    "description": "Simplified version of a real model, introduced to demonstrate the building blocks in docs/building-blocks.md. Couplings and lineshape parameters are illustrative, not fitted to data. Not for physics use. Reaction: pi- p -> (pi- pi+ pi-) p. The waves of pip2x3pi_bin with a1(1260) and a2(1320) lineshapes in m(3pi) and a t' dependence. Axes: Gottfried-Jackson frame."
+  },
+  "distributions": [
+    {
+      "name": "pdf",
+      "type": "density_function_dist",
+      "function": "intensity",
+      "normalization": {
+        "type": "explicit_sample",
+        "data": "normalization_sample"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "p1",
+      "type": "four_vector",
+      "components": ["p1_E", "p1_px", "p1_py", "p1_pz"]
+    },
+    {
+      "name": "p2",
+      "type": "four_vector",
+      "components": ["p2_E", "p2_px", "p2_py", "p2_pz"]
+    },
+    {
+      "name": "p3",
+      "type": "four_vector",
+      "components": ["p3_E", "p3_px", "p3_py", "p3_pz"]
+    },
+    {
+      "name": "pA",
+      "type": "four_vector",
+      "components": ["pA_E", "pA_px", "pA_py", "pA_pz"]
+    },
+    {
+      "name": "pB",
+      "type": "four_vector",
+      "components": ["pB_E", "pB_px", "pB_py", "pB_pz"]
+    },
+    {
+      "name": "X",
+      "type": "sum",
+      "summands": ["p1", "p2", "p3"]
+    },
+    {
+      "name": "s_X",
+      "type": "mass_squared",
+      "vector": "X"
+    },
+    {
+      "name": "p12",
+      "type": "sum",
+      "summands": ["p1", "p2"]
+    },
+    {
+      "name": "s12",
+      "type": "mass_squared",
+      "vector": "p12"
+    },
+    {
+      "name": "rho1",
+      "type": "generic",
+      "expression": "1/(0.775^2 - s12 - 1im*0.775*0.149)"
+    },
+    {
+      "name": "p32",
+      "type": "sum",
+      "summands": ["p3", "p2"]
+    },
+    {
+      "name": "s32",
+      "type": "mass_squared",
+      "vector": "p32"
+    },
+    {
+      "name": "rho3",
+      "type": "generic",
+      "expression": "1/(0.775^2 - s32 - 1im*0.775*0.149)"
+    },
+    {
+      "name": "minus_X",
+      "type": "product",
+      "factors": [-1, "X"]
+    },
+    {
+      "name": "q",
+      "type": "sum",
+      "summands": ["pA", "minus_X"]
+    },
+    {
+      "name": "t",
+      "type": "mass_squared",
+      "vector": "q"
+    },
+    {
+      "name": "p_total",
+      "type": "sum",
+      "summands": ["pA", "pB"]
+    },
+    {
+      "name": "recoil",
+      "type": "sum",
+      "summands": ["p_total", "minus_X"]
+    },
+    {
+      "name": "s",
+      "type": "mass_squared",
+      "vector": "p_total"
+    },
+    {
+      "name": "m2_A",
+      "type": "mass_squared",
+      "vector": "pA"
+    },
+    {
+      "name": "m2_B",
+      "type": "mass_squared",
+      "vector": "pB"
+    },
+    {
+      "name": "m2_R",
+      "type": "mass_squared",
+      "vector": "recoil"
+    },
+    {
+      "name": "E_A",
+      "type": "generic",
+      "expression": "(s + m2_A - m2_B)/(2*sqrt(s))"
+    },
+    {
+      "name": "E_X",
+      "type": "generic",
+      "expression": "(s + s_X - m2_R)/(2*sqrt(s))"
+    },
+    {
+      "name": "t_forward",
+      "type": "generic",
+      "expression": "m2_A + s_X - 2*(E_A*E_X - sqrt(E_A^2 - m2_A)*sqrt(E_X^2 - s_X))"
+    },
+    {
+      "name": "t_prime",
+      "type": "generic",
+      "expression": "t_forward - t"
+    },
+    {
+      "name": "m_3pi",
+      "type": "generic",
+      "expression": "sqrt(s_X)"
+    },
+    {
+      "name": "T_1pp0p_1",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "0"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp0p_1",
+      "type": "product",
+      "factors": ["rho1", "T_1pp0p_1"]
+    },
+    {
+      "name": "T_1pp0p_3",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "0"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp0p_3",
+      "type": "product",
+      "factors": ["rho3", "T_1pp0p_3"]
+    },
+    {
+      "name": "psi_1pp0p",
+      "type": "sum",
+      "summands": ["1pp0p_1", "1pp0p_3"]
+    },
+    {
+      "name": "T_1pp1p_1_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_1pp1p_1_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp1p_1_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho1", "T_1pp1p_1_plusM"]
+    },
+    {
+      "name": "1pp1p_1_minusM",
+      "type": "product",
+      "factors": [-0.7071067811865476, "rho1", "T_1pp1p_1_minusM"]
+    },
+    {
+      "name": "1pp1p_1",
+      "type": "sum",
+      "summands": ["1pp1p_1_plusM", "1pp1p_1_minusM"]
+    },
+    {
+      "name": "T_1pp1p_3_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_1pp1p_3_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp1p_3_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho3", "T_1pp1p_3_plusM"]
+    },
+    {
+      "name": "1pp1p_3_minusM",
+      "type": "product",
+      "factors": [-0.7071067811865476, "rho3", "T_1pp1p_3_minusM"]
+    },
+    {
+      "name": "1pp1p_3",
+      "type": "sum",
+      "summands": ["1pp1p_3_plusM", "1pp1p_3_minusM"]
+    },
+    {
+      "name": "psi_1pp1p",
+      "type": "sum",
+      "summands": ["1pp1p_1", "1pp1p_3"]
+    },
+    {
+      "name": "T_2pp1p_1_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "2",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "2",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_2pp1p_1_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "2",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "2",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "2pp1p_1_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho1", "T_2pp1p_1_plusM"]
+    },
+    {
+      "name": "2pp1p_1_minusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho1", "T_2pp1p_1_minusM"]
+    },
+    {
+      "name": "2pp1p_1",
+      "type": "sum",
+      "summands": ["2pp1p_1_plusM", "2pp1p_1_minusM"]
+    },
+    {
+      "name": "T_2pp1p_3_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "2",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "2",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_2pp1p_3_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "2",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "2",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "2pp1p_3_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho3", "T_2pp1p_3_plusM"]
+    },
+    {
+      "name": "2pp1p_3_minusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho3", "T_2pp1p_3_minusM"]
+    },
+    {
+      "name": "2pp1p_3",
+      "type": "sum",
+      "summands": ["2pp1p_3_plusM", "2pp1p_3_minusM"]
+    },
+    {
+      "name": "psi_2pp1p",
+      "type": "sum",
+      "summands": ["2pp1p_1", "2pp1p_3"]
+    },
+    {
+      "name": "T_1pp1m_1_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_1pp1m_1_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[1, 2], 3],
+      "intermediate": [
+        {
+          "node": [1, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[1, 2], 3],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [1, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp1m_1_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho1", "T_1pp1m_1_plusM"]
+    },
+    {
+      "name": "1pp1m_1_minusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho1", "T_1pp1m_1_minusM"]
+    },
+    {
+      "name": "1pp1m_1",
+      "type": "sum",
+      "summands": ["1pp1m_1_plusM", "1pp1m_1_minusM"]
+    },
+    {
+      "name": "T_1pp1m_3_plusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "+1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "T_1pp1m_3_minusM",
+      "type": "spin_amplitude",
+      "momenta": ["p1", "p2", "p3", "pA", "pB"],
+      "categorical_variable": [
+        {
+          "value": "-1"
+        },
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "index": 4,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 5,
+          "name": "p",
+          "spin": "1/2"
+        }
+      ],
+      "final": [
+        {
+          "index": 1,
+          "name": "pi-",
+          "spin": "0"
+        },
+        {
+          "index": 2,
+          "name": "pi+",
+          "spin": "0"
+        },
+        {
+          "index": 3,
+          "name": "pi-",
+          "spin": "0"
+        }
+      ],
+      "frame": {
+        "z": 4,
+        "y": [5, 4]
+      },
+      "total_spin": "1",
+      "topology": [[3, 2], 1],
+      "intermediate": [
+        {
+          "node": [3, 2],
+          "spin": "1"
+        }
+      ],
+      "vertices": [
+        {
+          "node": [[3, 2], 1],
+          "type": "ls",
+          "l": "0",
+          "s": "1"
+        },
+        {
+          "node": [3, 2],
+          "type": "ls",
+          "l": "1",
+          "s": "0"
+        }
+      ]
+    },
+    {
+      "name": "1pp1m_3_plusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho3", "T_1pp1m_3_plusM"]
+    },
+    {
+      "name": "1pp1m_3_minusM",
+      "type": "product",
+      "factors": [0.7071067811865476, "rho3", "T_1pp1m_3_minusM"]
+    },
+    {
+      "name": "1pp1m_3",
+      "type": "sum",
+      "summands": ["1pp1m_3_plusM", "1pp1m_3_minusM"]
+    },
+    {
+      "name": "psi_1pp1m",
+      "type": "sum",
+      "summands": ["1pp1m_1", "1pp1m_3"]
+    },
+    {
+      "name": "X_a1",
+      "type": "generic",
+      "expression": "1/(1.3^2 - s_X - 1im*1.3*0.38)"
+    },
+    {
+      "name": "X_a2",
+      "type": "generic",
+      "expression": "1/(1.318^2 - s_X - 1im*1.318*0.107)"
+    },
+    {
+      "name": "ff_0",
+      "type": "generic",
+      "expression": "exp(-6.0*t_prime)"
+    },
+    {
+      "name": "ff_1",
+      "type": "generic",
+      "expression": "sqrt(t_prime)*exp(-4.0*t_prime)"
+    },
+    {
+      "name": "wave_1pp0p",
+      "type": "product",
+      "factors": [1.0, "ff_0", "X_a1", "psi_1pp0p"]
+    },
+    {
+      "name": "wave_1pp1p",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0.3,
+          "im": -0.4
+        },
+        "ff_1",
+        "X_a1",
+        "psi_1pp1p"
+      ]
+    },
+    {
+      "name": "wave_2pp1p",
+      "type": "product",
+      "factors": [
+        {
+          "re": 0.5,
+          "im": 0.6
+        },
+        "ff_1",
+        "X_a2",
+        "psi_2pp1p"
+      ]
+    },
+    {
+      "name": "wave_1pp1m",
+      "type": "product",
+      "factors": [
+        {
+          "re": -0.6,
+          "im": 0.2
+        },
+        "ff_1",
+        "X_a1",
+        "psi_1pp1m"
+      ]
+    },
+    {
+      "name": "A_plus",
+      "type": "sum",
+      "summands": ["wave_1pp0p", "wave_1pp1p", "wave_2pp1p"]
+    },
+    {
+      "name": "I_plus",
+      "type": "abs2",
+      "argument": "A_plus"
+    },
+    {
+      "name": "I_minus",
+      "type": "abs2",
+      "argument": "wave_1pp1m"
+    },
+    {
+      "name": "intensity",
+      "type": "sum",
+      "summands": ["I_plus", "I_minus", 0.05]
+    }
+  ],
+  "domains": [
+    {
+      "name": "selection",
+      "type": "product_domain",
+      "axes": [
+        {
+          "name": "m_3pi",
+          "min": 0.5,
+          "max": 2.5
+        },
+        {
+          "name": "t_prime",
+          "min": 0.1,
+          "max": 1.0
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "normalization_sample",
+      "type": "unbinned",
+      "axes": [
+        {
+          "name": "p1_E"
+        },
+        {
+          "name": "p1_px"
+        },
+        {
+          "name": "p1_py"
+        },
+        {
+          "name": "p1_pz"
+        },
+        {
+          "name": "p2_E"
+        },
+        {
+          "name": "p2_px"
+        },
+        {
+          "name": "p2_py"
+        },
+        {
+          "name": "p2_pz"
+        },
+        {
+          "name": "p3_E"
+        },
+        {
+          "name": "p3_px"
+        },
+        {
+          "name": "p3_py"
+        },
+        {
+          "name": "p3_pz"
+        },
+        {
+          "name": "pA_E"
+        },
+        {
+          "name": "pA_px"
+        },
+        {
+          "name": "pA_py"
+        },
+        {
+          "name": "pA_pz"
+        },
+        {
+          "name": "pB_E"
+        },
+        {
+          "name": "pB_px"
+        },
+        {
+          "name": "pB_py"
+        },
+        {
+          "name": "pB_pz"
+        }
+      ],
+      "entries": [
+        [
+          46.6259729971, 0.1600317891, 0.0598529873, 46.6254497605,
+          73.0292634648, 0.4228134145, -0.0808800788, 73.0278605016,
+          70.1335469258, -0.0252587707, -0.2694179859, 70.1328851562,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          54.5430067806, -0.1579542277, -0.1195956032, 54.5424672711,
+          22.4935717844, 0.6410674149, -0.0516086743, 22.4839396177,
+          112.6765834002, 0.2301031456, 0.3233581238, 112.6757974847,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          36.0139642048, 0.1712505964, 0.1962257564, 36.0127503314,
+          94.5661986481, 0.6163740715, 0.5488532702, 94.5624934625,
+          59.0002983982, -0.1666109303, -0.1150402852, 58.9997848945,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          39.6559502609, -0.0004901418, -0.14108797, 39.6554521477,
+          14.692937182, 0.0886879151, 0.0826920163, 14.6917697885,
+          135.1853510703, 0.6311964689, -0.5352271497, 135.1827454483,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          88.4590746162, -0.7144465632, -0.8099257642, 88.4523706201,
+          48.7152469755, 0.5810354684, -0.5468354348, 48.7085111318,
+          52.4599048051, -0.0375798329, 0.5538313002, 52.4567809802,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          86.638974675, -0.205607205, 1.1539558015, 86.6309323765,
+          55.7009844132, -0.506019596, 0.0096823775, 55.6985090915,
+          47.2790032112, 0.1748287298, -0.5186341522, 47.2756279511,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          90.6970486075, 0.8568993065, -0.1380816423, 90.6927873822,
+          71.3869040501, 0.1526216821, 0.7592427534, 71.3825659872,
+          27.4557923167, -0.2467589681, -0.0993937948, 27.454146547,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          103.304209223, 0.3487825216, 0.4959276201, 103.3023351611,
+          82.7861495068, -0.346600657, 0.179833844, 82.7851102429, 3.679924073,
+          -0.2677349996, -0.0817730797, 3.6665886484, 190.0000515789, 0.0, 0.0,
+          190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          15.7331971258, 0.0654824204, -0.2159043028, 15.7309563976,
+          113.6031270639, 0.1101585017, 0.3281337017, 113.6025134937,
+          60.545479135, 0.286261556, -0.1989795649, 60.5443135657,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          52.5897611096, 0.313297044, 0.6086256526, 52.5851195048,
+          52.8334115277, 0.2224878875, 0.5540168899, 52.8298527168,
+          84.2233764935, -0.5162705216, -0.3532033537, 84.2209371837,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          41.6260892213, -0.0893332279, 0.2968456229, 41.6246994717,
+          108.4729943124, -0.5736471125, -0.028096266, 108.4713834829,
+          39.806595047, 0.5303451378, 0.1288612846, 39.8026071764,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          35.8920722506, -0.3077141704, -0.0591697166, 35.8904313345,
+          30.6638382973, -0.3566008493, -0.158626271, 30.6610347618,
+          123.0362388031, 0.1060199283, -0.4523816768, 123.0352818074,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          104.9780856277, -0.7619832684, 0.9280721721, 104.9711242467,
+          34.7878086363, 0.008979602, 0.1138713844, 34.787339398, 49.9015563,
+          0.5643389846, -0.2800071395, 49.8973830845, 190.0000515789, 0.0, 0.0,
+          190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          25.1384439563, 0.084750243, 0.1127583021, 25.1376583537,
+          23.7892319242, -0.1442862269, -0.0488451255, 23.7883322489,
+          140.888437796, -0.319845169, 0.3835000407, 140.8874832318,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          160.6942048206, -0.6535509462, 0.3404690868, 160.6924541318,
+          11.8257979158, 0.0478259019, -0.1508982597, 11.8239096217,
+          17.1652963775, 0.001177088, -0.6524914562, 17.1523191796,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          120.6153261578, 0.1606473872, -1.0290826636, 120.6107478024,
+          55.0319968237, -0.7753742597, 0.5991750003, 55.023093865, 14.05530179,
+          -0.0605065592, 0.1249458083, 14.0539188809, 190.0000515789, 0.0, 0.0,
+          190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          114.7199603272, -0.5194832192, -0.5390286556, 114.7174323404,
+          15.2612847685, 0.0197475779, 0.3237200209, 15.2571959471,
+          59.8082858574, -0.1258575862, 0.1929863947, 59.8076782138,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          16.1399567711, 0.0913326029, 0.0203828155, 16.139078272,
+          138.9499375312, 0.188569046, -0.4463497047, 138.9490221397,
+          34.6919807692, 0.0037682542, -0.1465768449, 34.691388423,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          112.4219725294, 0.1015310981, 0.0142804, 112.4218386031,
+          70.6184826701, -0.1657918036, -0.5043180231, 70.6163484685,
+          6.7810577258, 0.1269951317, -0.0835978716, 6.7779073108,
+          190.0000515789, 0.0, 0.0, 190.0, 0.938, 0.0, 0.0, 0.0
+        ],
+        [
+          78.1330006924, 0.3993337152, 0.6072672941, 78.1294947904, 79.05997899,
+          -0.627877771, 0.1288191815, 79.0572568018, 32.5981039437,
+          0.0646167557, -0.1342094308, 32.5974629876, 190.0000515789, 0.0, 0.0,
+          190.0, 0.938, 0.0, 0.0, 0.0
+        ]
+      ],
+      "weights": [
+        0.0099638237, 0.4832114573, 0.030980494, 0.0209400474, 1.0,
+        0.6888858381, 0.3392021728, 0.7644371359, 0.0662602386, 0.0671810636,
+        0.2070391128, 0.0280898454, 0.3780203996, 0.0155771289, 0.8633340596,
+        0.2799342927, 0.1743916833, 0.0045441419, 0.130669116, 0.1535685282
+      ]
+    }
+  ],
+  "parameter_points": [
+    {
+      "name": "validation_point1",
+      "parameters": [
+        {
+          "name": "p1_E",
+          "value": 46.6259729971
+        },
+        {
+          "name": "p1_px",
+          "value": 0.1600317891
+        },
+        {
+          "name": "p1_py",
+          "value": 0.0598529873
+        },
+        {
+          "name": "p1_pz",
+          "value": 46.6254497605
+        },
+        {
+          "name": "p2_E",
+          "value": 73.0292634648
+        },
+        {
+          "name": "p2_px",
+          "value": 0.4228134145
+        },
+        {
+          "name": "p2_py",
+          "value": -0.0808800788
+        },
+        {
+          "name": "p2_pz",
+          "value": 73.0278605016
+        },
+        {
+          "name": "p3_E",
+          "value": 70.1335469258
+        },
+        {
+          "name": "p3_px",
+          "value": -0.0252587707
+        },
+        {
+          "name": "p3_py",
+          "value": -0.2694179859
+        },
+        {
+          "name": "p3_pz",
+          "value": 70.1328851562
+        },
+        {
+          "name": "pA_E",
+          "value": 190.0000515789
+        },
+        {
+          "name": "pA_px",
+          "value": 0.0
+        },
+        {
+          "name": "pA_py",
+          "value": 0.0
+        },
+        {
+          "name": "pA_pz",
+          "value": 190.0
+        },
+        {
+          "name": "pB_E",
+          "value": 0.938
+        },
+        {
+          "name": "pB_px",
+          "value": 0.0
+        },
+        {
+          "name": "pB_py",
+          "value": 0.0
+        },
+        {
+          "name": "pB_pz",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "name": "validation_point2",
+      "parameters": [
+        {
+          "name": "p1_E",
+          "value": 54.5430067806
+        },
+        {
+          "name": "p1_px",
+          "value": -0.1579542277
+        },
+        {
+          "name": "p1_py",
+          "value": -0.1195956032
+        },
+        {
+          "name": "p1_pz",
+          "value": 54.5424672711
+        },
+        {
+          "name": "p2_E",
+          "value": 22.4935717844
+        },
+        {
+          "name": "p2_px",
+          "value": 0.6410674149
+        },
+        {
+          "name": "p2_py",
+          "value": -0.0516086743
+        },
+        {
+          "name": "p2_pz",
+          "value": 22.4839396177
+        },
+        {
+          "name": "p3_E",
+          "value": 112.6765834002
+        },
+        {
+          "name": "p3_px",
+          "value": 0.2301031456
+        },
+        {
+          "name": "p3_py",
+          "value": 0.3233581238
+        },
+        {
+          "name": "p3_pz",
+          "value": 112.6757974847
+        },
+        {
+          "name": "pA_E",
+          "value": 190.0000515789
+        },
+        {
+          "name": "pA_px",
+          "value": 0.0
+        },
+        {
+          "name": "pA_py",
+          "value": 0.0
+        },
+        {
+          "name": "pA_pz",
+          "value": 190.0
+        },
+        {
+          "name": "pB_E",
+          "value": 0.938
+        },
+        {
+          "name": "pB_px",
+          "value": 0.0
+        },
+        {
+          "name": "pB_py",
+          "value": 0.0
+        },
+        {
+          "name": "pB_pz",
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "misc": {
+    "amplitude_model_checksums": [
+      {
+        "function": "intensity",
+        "point": "validation_point1",
+        "value": 0.9367088018900978
+      },
+      {
+        "function": "intensity",
+        "point": "validation_point2",
+        "value": 0.0543216879935867
+      },
+      {
+        "distribution": "pdf",
+        "point": "validation_point1",
+        "value": 0.11221437420177091
+      },
+      {
+        "distribution": "pdf",
+        "point": "validation_point2",
+        "value": 0.006507544512749628
+      }
+    ]
+  }
+}
